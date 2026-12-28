@@ -1,0 +1,28 @@
+{
+  "name": "i4 Website",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "workspaceFolder": "/workspaces/i4website",
+  "postCreateCommand": "cd site && npm ci",
+  "forwardPorts": [4321],
+  "portsAttributes": {
+    "4321": {
+      "label": "Astro development server",
+      "onAutoForward": "openPreview"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.cwd": "/workspaces/i4website/site",
+        "files.exclude": {
+          "**/node_modules": true,
+          "**/.astro": true,
+          "**/dist": true
+        }
+      },
+      "extensions": [
+        "astro-build.astro-vscode"
+      ]
+    }
+  }
+}
