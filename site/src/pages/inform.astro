@@ -1,0 +1,135 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import ContactBand from "../components/ContactBand.astro";
+import Pic from "../components/Pic.astro";
+import { OFFICES, SITE } from "../lib/site.js";
+const group = [
+  { name: "i4 Technologies Oy", where: "Tampere, Finland. Formerly Keeploop Oy",
+    points: ["Develops and packages Education 5.0 solutions within the printed intelligence ecosystem", "Enables the transition from Education 5.0 to Industry 5.0", "European hub for technology collaboration, research and innovation", "Global market access, sustainability and compliance leadership"] },
+  { name: "i4 Technologies, UAE", where: "Dubai, United Arab Emirates",
+    points: ["Packages, positions and deploys Education 5.0 to Industry 5.0 solutions", "Serves government and private-sector markets globally", "Leads implementation of the National Printed Intelligence Mission (NPIM)", "Facilitates ecosystem integration and international partnerships"] },
+  { name: "i4 Printronics", where: "India",
+    points: ["Provincial government special purpose vehicle (SPV) for printed intelligence deployment", "Implements Education 5.0 to Industry 5.0 transformation initiatives", "A replicable model for adoption across Indian states", "Runs i4's skilling and training programmes"] },
+  { name: "i4 Technologies Investments", where: "Investment arm",
+    points: ["Strategic investments and financial partnerships", "Venture building and incubation", "Supports global scaling and long-term value creation across the group"] },
+];
+const generations = [
+  { t: "Vacuum tubes" }, { t: "Transistors" }, { t: "Integrated circuits" }, { t: "Silicon electronics" }, { t: "Printed intelligence", s: "Electronics printed on flexible materials, joined to silicon where needed" },
+];
+const people = [
+  { "@type": "Person", "@id": `${SITE.url}/inform/#founder`, name: "Dr Umer Salim", jobTitle: "Founder and Principal", worksFor: { "@id": `${SITE.url}/#org` }, url: "https://umersalim.com", image: `${SITE.url}/img/founder.webp`, sameAs: ["https://umersalim.com"] },
+  { "@type": "Person", "@id": `${SITE.url}/inform/#board`, name: "Dr Mark J. Holterman", jobTitle: "Board Member, USA", memberOf: { "@id": `${SITE.url}/#org` }, image: `${SITE.url}/img/people/mark-holterman.webp` },
+];
+---
+<Base title="Inform: vision, founder and the i4 group" description="Who i4 Technologies is: the vision and mission, founder Dr Umer Salim, board member Dr Mark J. Holterman, the four group companies and offices in Finland, the UAE and India." schema={people}>
+<PageHead title="Inform" lead="i4 Technologies connects education, research, innovation and manufacturing in one ecosystem, so that printed intelligence moves from the classroom to the factory floor." asideTitle="Inform. Interact. Integrate. Innovate." aside="The four steps behind everything i4 does, and the meaning of the name i4." crumbs={[{ label: "Home", href: "/" }, { label: "Inform", href: "/inform/" }]} />
+
+<section class="band" id="vision">
+  <div class="wrap split">
+    <div>
+      <h2>Vision</h2>
+      <p class="statement">Global leadership in printed intelligence.</p>
+      <h2 style="margin-top:48px">Mission</h2>
+      <p class="statement">Create, educate, innovate and commercialise printed intelligence for a sustainable, inclusive economy.</p>
+    </div>
+    <div class="stack">
+      <h3>Why i4 exists</h3>
+      <p>Universities, research, industry, manufacturing and commercialisation too often work apart. Graduates lack the skills new industries need, and promising research never reaches a production line.</p>
+      <p>i4 Technologies closes that gap with one ecosystem. Education 5.0 builds the skills, research and pilot lines prove the technology, and technology transfer and manufacturing turn it into products, jobs and exports.</p>
+      <p>i4 calls this the <strong>Skill Mismatch</strong> challenge, and addressing it in emerging technologies is the core of the company's work.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap split">
+    <div>
+      <h2>The next generation of electronics</h2>
+      <p class="lead" style="margin-top:18px">Each generation of electronics made devices smaller, cheaper and more widespread. Printed intelligence is the next step: electronics printed onto thin, flexible, low-cost materials.</p>
+      <div class="cta"><a class="btn btn-primary" href="/innovate/">What printed intelligence is</a></div>
+    </div>
+    <ol class="trace">{generations.map((g) => <li><b>{g.t}</b>{g.s && <span>{g.s}</span>}</li>)}</ol>
+  </div>
+</section>
+
+<section class="band mist" id="founder">
+  <div class="wrap split founder-split">
+    <figure class="photo"><Pic src="/img/founder.webp" alt="Dr Umer Salim" /></figure>
+    <div>
+      <h2>Dr Umer Salim</h2>
+      <p class="muted" style="margin-top:10px">Founder and Principal. Technologist, educator and innovator. Printed Intelligence, Asia-Pacific and MENA.</p>
+      <blockquote>
+        <p>“A human-centered holistic platform for the hybrid electronic industry, when integrated with the respective domain of sophisticated printing on usability and utility with professional pursuit, is formulated to be Printed Intelligence.”</p>
+      </blockquote>
+      <p>Dr Salim founded i4 Technologies and has taken its work from ideation to application, with cross-border business leads recognised by European corporate and government bodies. The plan Dr Salim leads places technology development in Finland and industrialisation hubs in India and the Gulf, and covers the design of the National Printed Intelligence Mission.</p>
+      <p class="motto">“Unlearn the obsolete notions of science; relearn the technology of future.”</p>
+      <div class="cta"><a class="btn btn-line" href="https://umersalim.com" rel="noopener">umersalim.com</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="board">
+  <div class="wrap">
+    <div class="section-intro"><h2>Board</h2><p class="lead muted">i4's board brings experience from medicine, research and international business.</p></div>
+    <article class="person board">
+      <div class="ph"><Pic src="/img/people/mark-holterman.webp" alt="Dr Mark J. Holterman" /></div>
+      <div>
+        <h3>Dr Mark J. Holterman</h3>
+        <p class="role">i4 Board Member, USA. MD-PhD: physician-scientist, humanitarian and technology developer.</p>
+        <p style="margin-top:14px">Dr Holterman was a Professor of Surgery at the University of Illinois and the University of Washington for twenty years, and retired from academic surgery in 2018 to work on solutions to life's problems. Dr Holterman heads the non-profit Mariam Group, which works in healthcare, habitat and education, with MariamTek, Inc. as its for-profit arm, and works with investors and businesses in the GCC and South and Southeast Asia.</p>
+        <p>Dr Holterman studied at Yale University and earned MD and PhD degrees at the University of Virginia, and now works in private practice with a focus on patients with diabetes and on quality of life for an ageing population.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band mist" id="group">
+  <div class="wrap">
+    <div class="section-intro">
+      <h2>The i4 group</h2>
+      <p class="lead muted">Four companies, each with one role in taking printed intelligence from Education 5.0 to Industry 5.0.</p>
+    </div>
+    <ul class="cols-4 cells">
+      {group.map((g) => (
+        <li>
+          <h3>{g.name}</h3>
+          <p>{g.where}</p>
+          <ul>{g.points.map((p) => <li>{p}</li>)}</ul>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="presence">
+  <div class="wrap">
+    <div class="section-intro"><h2>Where we work</h2><p class="lead muted">One ecosystem across three regions: technology development in Europe, deployment in India and the Gulf.</p></div>
+    <ul class="cols-3 cells">
+      {OFFICES.map((o) => (
+        <li>
+          <h3>{o.region}</h3>
+          <p>{o.role}</p>
+          <address>{o.company}<br>{o.street}<br>{o.locality}{o.postalCode && ` ${o.postalCode}`}, {o.country}</address>
+          <p class="small">{o.phone && <><a href={`tel:${o.phone.replace(/\s/g, "")}`}>{o.phone}</a><br></>}<a href={`mailto:${o.email}`}>{o.email}</a></p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<ContactBand />
+</Base>
+<style>
+  .statement{font:600 clamp(24px,2.8vw,36px)/1.15 var(--display);margin-top:14px;letter-spacing:-.02em}
+  .founder-split{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}
+  .founder-split .photo img{aspect-ratio:4/5;object-position:top}
+  blockquote{margin:28px 0;padding-inline-start:20px;border-inline-start:3px solid var(--cyan);font:600 clamp(18px,1.6vw,21px)/1.45 var(--display)}
+  .founder-split p+p{margin-top:16px}
+  .motto{font-style:italic;color:var(--slate)}
+  .board{max-width:980px;grid-template-columns:minmax(0,240px) minmax(0,1fr)}
+  address{font-style:normal;margin-top:14px;font-size:var(--fs-sm)}
+  .cells .small{margin-top:10px}
+  @media(max-width:900px){.founder-split{grid-template-columns:minmax(0,1fr)}.founder-split .photo{max-width:380px}}
+  @media(max-width:560px){.board{grid-template-columns:minmax(0,1fr)}.board .ph{max-width:220px}}
+</style>

@@ -1,0 +1,33 @@
+<svg viewBox="0 0 600 540" role="img" aria-labelledby="film-t" class="hero-film">
+  <title id="film-t">A printed RFID label on flexible film: a coil antenna printed in silver ink, an insulating bridge and a silicon chip</title>
+  <defs>
+    <linearGradient id="film" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+    <linearGradient id="curl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#BFC6E6"/></linearGradient>
+  </defs>
+  <ellipse cx="300" cy="512" rx="220" ry="18" fill="#140C9E" opacity=".55"/>
+  <g transform="translate(150 40) rotate(8)">
+    <path d="M0 0 H270 L320 50 V400 H0 Z" fill="url(#film)" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+    <path d="M270 0 C300 6 318 26 320 50 C296 44 276 30 270 0 Z" fill="url(#curl)" stroke="#fff" stroke-opacity=".7"/>
+    <path d="M60 60 H260 V300 H60 V74 H246 V286 H74 V88 H232 V272 H88 V102 H218 V258 H102 V116" fill="none" stroke="url(#silver)" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M60 60 H40 V352 H128" fill="none" stroke="url(#silver)" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M102 116 C102 190 150 220 168 252 C182 280 186 312 176 334" fill="none" stroke="#00D5FF" stroke-width="7" stroke-linecap="round"/>
+    <rect x="128" y="334" width="66" height="38" rx="4" fill="#0B1233"/>
+    <rect x="136" y="342" width="50" height="22" rx="2" fill="none" stroke="#2A3366"/>
+    <circle cx="176" cy="334" r="5" fill="#00D5FF"/><circle cx="128" cy="352" r="5" fill="#fff"/>
+  </g>
+  <g stroke="#00D5FF" stroke-width="1.5" fill="none">
+    <path d="M478 112 H430 L392 192"/><path d="M60 300 H160 L246 282"/><path d="M70 470 H180 L246 408"/><path d="M92 96 H130 L150 42"/>
+  </g>
+  <g fill="#00D5FF"><circle cx="392" cy="192" r="4"/><circle cx="246" cy="282" r="4"/><circle cx="246" cy="408" r="4"/><circle cx="150" cy="42" r="4"/></g>
+  <g class="lbl">
+    <text x="482" y="108">Coil antenna,</text><text x="482" y="127">printed silver ink</text>
+    <text x="0" y="292">Insulating bridge</text>
+    <text x="0" y="462">Silicon chip</text>
+    <text x="0" y="88">Flexible PET film</text>
+  </g>
+</svg>
+<style>
+  .hero-film{width:100%;height:auto;overflow:visible}
+  .hero-film text{font:500 15px var(--body);fill:#fff}
+</style>

@@ -1,0 +1,8 @@
+---
+// Words of a heading, each in its own clipped box so it can slide up on load (styles in global.css).
+// The words stay ordinary text, so screen readers and search engines read the heading as written.
+interface Props { text: string; start?: number }
+const { text, start = 0 } = Astro.props;
+const words = text.trim().split(/\s+/);
+---
+{words.map((w, i) => <><span class="sw"><i style={`--i:${start + i}`}>{w}</i></span>{i < words.length - 1 ? " " : ""}</>)}

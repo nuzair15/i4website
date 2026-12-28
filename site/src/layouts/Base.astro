@@ -1,0 +1,134 @@
+---
+import "../styles/global.css";
+import { NAV, FOOTER, SITE, OFFICES, SOCIAL } from "../lib/site.js";
+interface Props { title: string; description: string; image?: string; noindex?: boolean; schema?: object[] }
+const { title, description, image = "/img/og-default.jpg", noindex = false, schema = [] } = Astro.props;
+// Staging copies (PUBLIC_STAGING=1 at build time) are kept out of search results so they never compete with i4techno.com.
+const staging = import.meta.env.PUBLIC_STAGING === "1";
+const path = Astro.url.pathname;
+const isHome = path === "/";
+// Innovate also owns its two sub-pages, which keep the previous site's URLs.
+const owns: Record<string, string[]> = { "/innovate/": ["/innovate/", "/ip-lead/", "/u-u/"] };
+const isCurrent = (href: string) => href !== "/" && (owns[href] ?? [href]).some((h) => path.startsWith(h));
+const fullTitle = isHome ? `${SITE.name} | Printed Intelligence, Education 5.0 and Industry 5.0` : `${title} | ${SITE.name}`;
+const canonical = new URL(path, SITE.url).href;
+const abs = (u: string) => new URL(u, SITE.url).href;
+const org = {
+  "@type": "Organization", "@id": `${SITE.url}/#org`, name: SITE.name, url: SITE.url + "/",
+  logo: { "@type": "ImageObject", url: abs("/img/logo-color.png"), width: 610, height: 167 },
+  slogan: SITE.motto, foundingDate: SITE.foundingYear, email: SITE.email,
+  description: "i4 Technologies builds the printed intelligence ecosystem, from Education 5.0 to Industry 5.0, across Finland, India and the UAE.",
+  founder: { "@type": "Person", "@id": `${SITE.url}/inform/#founder`, name: "Dr Umer Salim", jobTitle: "Founder and Principal", url: "https://umersalim.com" },
+  address: OFFICES.map((o) => ({ "@type": "PostalAddress", streetAddress: o.street, addressLocality: o.locality, ...(o.postalCode ? { postalCode: o.postalCode } : {}), addressCountry: o.countryCode })),
+  contactPoint: [{ "@type": "ContactPoint", contactType: "customer support", email: SITE.email, availableLanguage: "English" },
+    { "@type": "ContactPoint", contactType: "admissions", email: SITE.academicsEmail, availableLanguage: "English" }],
+  knowsAbout: ["Printed intelligence", "Printed electronics", "Flexible electronics", "Hybrid electronics", "Education 5.0", "Industry 5.0", "Technology transfer"],
+  areaServed: ["Finland", "European Union", "India", "United Arab Emirates", "Middle East", "Asia-Pacific"],
+  sameAs: [...SOCIAL.map((s) => s.href), "https://i4techno.fi", "https://npim.in"],
+};
+const graph = [org, { "@type": "WebSite", "@id": `${SITE.url}/#website`, url: SITE.url + "/", name: SITE.name, publisher: { "@id": `${SITE.url}/#org` }, inLanguage: "en" },
+  { "@type": "WebPage", "@id": canonical, url: canonical, name: fullTitle, description, isPartOf: { "@id": `${SITE.url}/#website` }, about: { "@id": `${SITE.url}/#org` }, inLanguage: "en", primaryImageOfPage: abs(image) },
+  ...schema];
+const icons: Record<string, string> = {
+  Facebook: "M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z",
+  Instagram: "M12 7.4A4.6 4.6 0 1 0 12 16.6 4.6 4.6 0 1 0 12 7.4Zm0 7.6a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm4.8-8.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2ZM12 4.6c2.4 0 2.7 0 3.6.1 2.4.1 3.6 1.3 3.7 3.7.1.9.1 1.2.1 3.6s0 2.7-.1 3.6c-.1 2.4-1.3 3.6-3.7 3.7-.9.1-1.2.1-3.6.1s-2.7 0-3.6-.1C6 19.2 4.9 18 4.8 15.6c-.1-.9-.1-1.2-.1-3.6s0-2.7.1-3.6C4.9 6 6 4.8 8.4 4.7c.9-.1 1.2-.1 3.6-.1ZM12 3c-2.4 0-2.7 0-3.7.1C5.1 3.2 3.2 5 3.1 8.3 3 9.3 3 9.6 3 12s0 2.7.1 3.7c.1 3.2 1.9 5.1 5.2 5.2 1 .1 1.3.1 3.7.1s2.7 0 3.7-.1c3.2-.1 5.1-1.9 5.2-5.2.1-1 .1-1.3.1-3.7s0-2.7-.1-3.7C20.8 5.1 19 3.2 15.7 3.1 14.7 3 14.4 3 12 3Z",
+  YouTube: "M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3z",
+};
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+{staging && (
+  /* Preview copies only: automated browsers (AI agents, scrapers, cloners) get an empty page, and the visit is logged at /__probe. */
+  <script is:inline>(function(){var n=navigator,w=window,r=[];try{if(n.webdriver)r.push("webdriver");if(w.__playwright__binding__||w.__pwInitScripts||w._playwrightBinding)r.push("playwright");if(w.callPhantom||w._phantom)r.push("phantom");if(w.domAutomation||w.domAutomationController)r.push("automation");for(var k in w){if(/^(\$?cdc_|__selenium|__webdriver|__nightmare|__puppeteer)/.test(k)){r.push("driver");break}}if(/HeadlessChrome|Electron|PhantomJS/i.test(n.userAgent))r.push("headless");}catch(e){}if(r.length){try{w.stop()}catch(e){}document.documentElement.innerHTML="<head></head><body></body>";try{n.sendBeacon("/__probe?r="+r.join(","))}catch(e){}}})();</script>
+)}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{fullTitle}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<meta name="robots" content={staging ? "noindex, nofollow" : noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"}>
+<link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/readex-pro-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script is:inline>
+  // Before first paint: allow motion unless the visitor prefers less, and cover the page for the
+  // arrival wipe only when an internal link started a transition.
+  (function () { var d = document.documentElement; if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; d.classList.add("motion");
+    try { if (sessionStorage.getItem("i4-wipe")) { sessionStorage.removeItem("i4-wipe"); d.classList.add("is-entering"); } } catch (e) {} })();
+</script>
+<slot name="preload" />
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={SITE.name}>
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content={fullTitle}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={abs(image)}>
+<meta property="og:image:alt" content={`${SITE.name}: ${SITE.tagline}`}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={fullTitle}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={abs(image)}>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph })} />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="/"><img class="on-dark" src="/img/logo-white.png" alt="i4 Technologies: inform, interact, integrate, innovate" width="197" height="54"><img class="on-light" src="/img/logo-color.png" alt="" width="197" height="54"></a>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="nav-links"><i></i>Menu</button>
+    <ul class="menu-list" id="nav-links">
+      {NAV.map((n) => n.button ? (
+        <li><a class="btn btn-primary" href={n.href}>{n.label}</a></li>
+      ) : n.children ? (
+        <li class="has-sub">
+          <a class="top" href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>{n.label}<svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          <div class="sub">
+            <div class="blurb"><a href={n.href}>{n.label}</a><p>{n.blurb}</p></div>
+            <ul>{n.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}</ul>
+          </div>
+        </li>
+      ) : (
+        <li><a class="top" href={n.href} aria-current={isCurrent(n.href) ? "page" : undefined}>{n.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+<div class="wipe" aria-hidden="true"><i class="w1"></i><i class="w2"></i><img class="wipe-logo" src="/img/logo-white.png" alt="" width="610" height="167" decoding="async"></div>
+<main id="main">
+  <slot />
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-brand">
+      <img src="/img/logo-white.png" alt="i4 Technologies" width="175" height="48" loading="lazy">
+      <p style="margin-top:18px;max-width:36ch">Building the future through printed intelligence, across Finland, India and the UAE.</p>
+      <p style="margin-top:14px"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      <ul class="social">{SOCIAL.map((s) => <li><a href={s.href} rel="noopener me" target="_blank" aria-label={`i4 Technologies on ${s.label}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[s.label]} /></svg></a></li>)}</ul>
+    </div>
+    {FOOTER.map((col) => (
+      <div><h2>{col.title}</h2><ul>{col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></div>
+    ))}
+  </div>
+  <div class="base"><span>© {new Date().getFullYear()} i4 Technologies. All rights reserved.</span><span>{SITE.motto}</span></div>
+</footer>
+<script>
+  import "../scripts/motion.ts";
+  // Looping decorations ([data-anim]) run only while on screen, so they cost nothing elsewhere.
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-live", e.isIntersecting)));
+    document.querySelectorAll("[data-anim]").forEach((el) => io.observe(el));
+  }
+  const b = document.getElementById("menu"), l = document.getElementById("nav-links");
+  const set = (o: boolean) => { l!.classList.toggle("open", o); b!.setAttribute("aria-expanded", String(o)); document.body.style.overflow = o ? "hidden" : ""; document.querySelector(".site-head")?.classList.toggle("is-open", o); };
+  b?.addEventListener("click", () => set(!l!.classList.contains("open")));
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && l!.classList.contains("open")) { set(false); b!.focus(); } });
+  l?.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a")) set(false); });
+</script>
+</body>
+</html>

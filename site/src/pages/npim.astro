@@ -1,0 +1,90 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import ContactBand from "../components/ContactBand.astro";
+const spans = ["Education", "Research and development", "Innovation", "Manufacturing", "Commercialisation", "International cooperation", "IP creation"];
+const labs = [{ t: "Proof of concept development" }, { t: "Prototyping and validation" }, { t: "Pilot production" }, { t: "OEM and ODM engagement", s: "For mass manufacturing" }];
+const verticals = ["Defence", "Medical technologies", "Automotive and electric vehicles", "Energy storage and clean energy generation", "Lighting and display technologies", "Communication and space technologies", "Wearable devices", "Organic photovoltaics"];
+const outcomes = ["A scalable skilled workforce", "Faster localisation of global technologies", "Indigenous disruptive innovations", "Foreign direct investment and cross-border collaboration"];
+const tiers = ["School", "ITI", "Polytechnic", "College", "University"];
+---
+<Base title="NPIM" description="The National Printed Intelligence Mission: a national platform connecting Education 5.0 and Industry 5.0 through education, research, innovation, manufacturing, commercialisation and international cooperation, with the Printed Intelligence University at its centre.">
+<PageHead title="National Printed Intelligence Mission" lead="A national platform that connects Education 5.0 and Industry 5.0, so that India can build a printed intelligence industry of its own and lead it globally." asideTitle="A new industry sector" aside="NPIM is designed as the platform for a whole new sector, not a single organisation. It is an i4 Technologies concept." crumbs={[{ label: "Home", href: "/" }, { label: "NPIM", href: "/npim/" }]}>
+  <div class="cta"><a class="btn btn-primary" href="https://npim.in">Visit npim.in</a></div>
+</PageHead>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>What the mission covers</h2>
+      <p class="lead muted" style="margin-top:16px">NPIM spans the whole chain from learning to export. Its central aim is to address the skill mismatch in emerging technologies, taking India from learning to concept, concept to prototype and prototype to product, in line with Make in India.</p>
+    </div>
+    <ul class="tags">{spans.map((s) => <li>{s}</li>)}</ul>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap split">
+    <div>
+      <h2>The Printed Intelligence University</h2>
+      <p class="lead" style="margin-top:16px">The proposed Printed Intelligence University (PIU) is the centre of NPIM: the nucleus for people, research, prototyping, pilot manufacturing and industrial deployment. It hosts application-focused Centres of Excellence, each with IP ownership in its domain.</p>
+      <p style="margin-top:16px" class="muted">The campus is planned with radial connections between verticals, so each can scale and connect to industry.</p>
+    </div>
+    <div>
+      <h3>Each Centre of Excellence has labs for</h3>
+      <ol class="trace" style="margin-top:20px">{labs.map((l) => <li><b>{l.t}</b>{l.s && <span>{l.s}</span>}</li>)}</ol>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>Priority verticals</h2>
+      <ul class="tags" style="margin-top:20px">{verticals.map((v) => <li>{v}</li>)}</ul>
+    </div>
+    <div>
+      <h2>What each centre builds</h2>
+      <div class="rows" style="margin-top:20px">{outcomes.map((o) => <div><b>{o}</b></div>)}</div>
+    </div>
+  </div>
+</section>
+
+<section class="band mist">
+  <div class="wrap cols-3 pillars3">
+    <div>
+      <h3>Skills and accreditation</h3>
+      <p>Academic and skilling modules follow outcome-based education and choice-based credit frameworks, ready for adoption by Indian universities. A dedicated Sector Skill Council for Printed Intelligence is proposed, with i4 Technologies as anchor intellectual partner for curriculum, content and train-the-trainer programmes.</p>
+    </div>
+    <div>
+      <h3>Startups and incubation</h3>
+      <p>An Integrated Accelerator and Incubation Centre (IAIC) is planned for printed intelligence startups, with part of PIU capacity set aside for spin-offs from foreign technology partners.</p>
+    </div>
+    <div>
+      <h3>Global collaboration</h3>
+      <p>NPIM works with European Union partners through i4's office in Tampere, Finland, as a gateway between the EU and the Indian subcontinent for exchanging know-how, IP and advanced manufacturing, and connects India with the GCC and Asia.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="section-intro">
+      <h2>Proposed structure</h2>
+      <p class="lead muted">The Indian Emerging Technology Ecosystem (IETE) model links national and state centres with institutions and two verticals.</p>
+    </div>
+    <div class="cols-3 struct">
+      <div><h3>Centres</h3><p><strong>National Centre for Printed Intelligence (NCPI)</strong> at national level, and a <strong>Centre for Printed Intelligence (CPI)</strong> in each state.</p></div>
+      <div><h3>Institutions</h3><ul class="tags">{tiers.map((t) => <li>{t}</li>)}</ul><p class="small muted" style="margin-top:12px">Working through an implementation partner.</p></div>
+      <div><h3>Two verticals</h3><p><strong>Education 5.0:</strong> labs, curriculum modules, courses, levels and certification, train the trainer.</p><p style="margin-top:8px"><strong>Industry 5.0:</strong> incubation and acceleration, prototypes, technology demonstration, IP, product development, pilot and applied R&D, OEM and ODM, MSMEs, services and solutions.</p></div>
+    </div>
+    <p class="small muted" style="margin-top:24px">Each vertical runs through government and private special purpose vehicles.</p>
+  </div>
+</section>
+<ContactBand title="Join the mission" text="Government bodies, universities, industry and investors can take part in NPIM. Tell us how you would like to be involved." />
+</Base>
+<style>
+  .pillars3 p{margin-top:12px}
+  .struct>div{border-top:2px solid var(--indigo);padding-top:18px}
+  .struct p{margin-top:10px}
+</style>

@@ -1,0 +1,126 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import ContactBand from "../components/ContactBand.astro";
+import Pic from "../components/Pic.astro";
+const lifecycle = ["Idea", "Research", "Proof of concept", "Prototype", "Pilot", "Validation", "Certification", "Commercialisation"];
+const research = [
+  { t: "Basic research" }, { t: "Applied research" }, { t: "Technology development" },
+  { t: "Materials", s: "Functional inks and polymers" }, { t: "Devices" }, { t: "Systems" }, { t: "Applications" },
+];
+const intelligence = ["Technology intelligence", "Research intelligence", "Market intelligence", "Policy intelligence", "Industrial intelligence", "Global intelligence"];
+const pipeline = ["Learning", "Research", "Projects", "Innovation", "Prototype", "Startup", "Commercial product"];
+const infra = [
+  { t: "School of Excellence", s: "The academic home of printed intelligence" },
+  { t: "Centres of Excellence", s: "Application-focused labs for proof of concept, prototyping and validation" },
+  { t: "Pilot labs", s: "Small production lines to prove a process before scale-up" },
+  { t: "Incubation", s: "An Integrated Accelerator and Incubation Centre (IAIC) for printed intelligence startups" },
+  { t: "Accelerators", s: "Support from prototype to first customers" },
+  { t: "Innovation parks", s: "Training, pilots and production on one site" },
+];
+const labs = ["R&D centre of excellence", "Production unit", "Clean room", "Smart packaging", "i4 Printing Academy", "Quality control and testing", "Conference and seminar facilities"];
+const partners = [
+  { name: "Ajay Kaushik", img: "/img/people/ajay-kaushik.webp", li: "https://www.linkedin.com/in/ajay-kaushik-34a33058/" },
+  { name: "Monika Garg", img: "/img/people/monika-garg.webp", li: "https://www.linkedin.com/in/monika-garg-ab588953/" },
+];
+---
+<Base title="Research and IP" description="How i4 Technologies turns printed intelligence research into products and intellectual property: the innovation lifecycle, research architecture, labs, incubation and i4's IP partners, AKSH IP Associates.">
+<PageHead title="Research and IP" lead="i4's knowledge of printed intelligence lets anyone with a passion or a technical background develop products and solutions, and create intellectual property in this deep-tech field." asideTitle="From science to applied technology" aside="i4 connects research, prototyping, pilot production and startups, so ideas reach the market." crumbs={[{ label: "Home", href: "/" }, { label: "Innovate", href: "/innovate/" }, { label: "Research and IP", href: "/ip-lead/" }]} />
+
+<section class="band">
+  <div class="wrap">
+    <div class="section-intro"><h2>The innovation lifecycle</h2><p class="lead muted">Every project follows the same eight stages, from a first idea to a product on the market.</p></div>
+    <ol class="htrace">{lifecycle.map((s) => <li>{s}</li>)}</ol>
+  </div>
+</section>
+
+<section class="band mist">
+  <div class="wrap split">
+    <div>
+      <h2>Knowledge intelligence (KIT)</h2>
+      <p class="lead muted" style="margin-top:16px">Innovation starts with knowing what the world is doing. i4's knowledge creation draws on six kinds of intelligence.</p>
+      <ul class="tags" style="margin-top:22px">{intelligence.map((i) => <li>{i}</li>)}</ul>
+    </div>
+    <div>
+      <h3>Research architecture</h3>
+      <ol class="trace" style="margin-top:20px">{research.map((r) => <li><b>{r.t}</b>{r.s && <span>{r.s}</span>}</li>)}</ol>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap">
+    <div class="section-intro"><h2>From student to startup</h2><p class="lead">Education 5.0 students move along an innovation pipeline that can end in a company of their own.</p></div>
+    <ol class="htrace">{pipeline.map((s) => <li>{s}</li>)}</ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="section-intro"><h2>Innovation infrastructure</h2><p class="lead muted">Places where research becomes a product, and a product becomes a company.</p></div>
+    <ul class="cols-3 cells">{infra.map((i) => <li><h3>{i.t}</h3><p>{i.s}</p></li>)}</ul>
+  </div>
+</section>
+
+<section class="band mist">
+  <div class="wrap split">
+    <div>
+      <h2>Labs and research focus</h2>
+      <p class="lead muted" style="margin-top:16px">i4's lab plan brings research, training and production together.</p>
+      <ul class="tags" style="margin-top:22px">{labs.map((l) => <li>{l}</li>)}</ul>
+    </div>
+    <div class="stack">
+      <div class="panel">
+        <h3>Thin-film roll-to-roll coating</h3>
+        <p style="margin-top:10px">A roll-to-roll coating line for printed electronics, electroluminescent panels, batteries, smart window films, thin-film solar and touch screens.</p>
+      </div>
+      <div class="panel">
+        <h3>Materials research</h3>
+        <p style="margin-top:10px">Functional inks and new polymer materials for printed lighting and displays, aimed at brighter output and lower production cost.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ip">
+  <div class="wrap split">
+    <div>
+      <h2>Intellectual property</h2>
+      <p class="lead muted" style="margin-top:16px">Printed electronics produces combinations of elements with complex or standalone functions, not only single components. Those combinations, and the processes that make them, are where printed intelligence IP is created.</p>
+    </div>
+    <div class="rows">
+      <div><b>IP generation</b><p>Testing and validation of prototypes leads to patents and protected know-how.</p></div>
+      <div><b>IP ownership in Centres of Excellence</b><p>Each application-focused centre holds IP in its domain.</p></div>
+      <div><b>Technology transfer</b><p>Proven IP moves from the lab to partner production, for example from the EU to India.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band mist" id="partners">
+  <div class="wrap">
+    <div class="section-intro">
+      <h2>IP partners</h2>
+      <p class="lead muted">i4's intellectual property work is led with AKSH IP Associates.</p>
+    </div>
+    <div class="cols-2 ip-people">
+      {partners.map((p) => (
+        <article class="person">
+          <div class="ph"><Pic src={p.img} alt={p.name} /></div>
+          <div>
+            <h3>{p.name}</h3>
+            <p class="role">Partner, AKSH IP Associates</p>
+            <p style="margin-top:14px"><a class="link" href={p.li} rel="noopener">LinkedIn profile</a></p>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p style="margin-top:32px"><a class="btn btn-line" href="https://www.patentwire.co.in/" rel="noopener">Visit patentwire.co.in</a></p>
+  </div>
+</section>
+<ContactBand title="Bring a research idea to i4" text="Universities, research institutes and startups can work with i4 on proof of concept, prototypes, pilot production and IP." topic="Technology and IP" />
+</Base>
+<style>
+  .panel h3{font-size:19px}
+  .ip-people .person{grid-template-columns:minmax(0,160px) minmax(0,1fr)}
+  .link{font-weight:600}
+</style>

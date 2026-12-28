@@ -1,0 +1,26 @@
+---
+import { SITE } from "../lib/site.js";
+import Split from "./Split.astro";
+interface Props { title: string; lead?: string; crumbs?: { label: string; href: string }[]; asideTitle?: string; aside?: string }
+const { title, lead, crumbs = [], asideTitle, aside } = Astro.props;
+const breadcrumb = crumbs.length > 1 && {
+  "@context": "https://schema.org", "@type": "BreadcrumbList",
+  itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, item: new URL(c.href, SITE.url).href })),
+};
+---
+<section class="page-head">
+  <div class="wrap" data-hero-parallax>
+    <div>
+      {crumbs.length > 0 && (
+        <nav class="crumbs" aria-label="Breadcrumb">
+          {crumbs.map((c, i) => (i < crumbs.length - 1 ? <><a href={c.href}>{c.label}</a><i aria-hidden="true"></i></> : <span aria-current="page">{c.label}</span>))}
+        </nav>
+      )}
+      <h1><Split text={title} /></h1>
+      {lead && <p class="lead" data-reveal style="--d:3">{lead}</p>}
+      <slot />
+    </div>
+    {(asideTitle || aside) && <aside data-reveal style="--d:5"><b>{asideTitle}</b>{aside}<slot name="aside" /></aside>}
+  </div>
+</section>
+{breadcrumb && <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />}

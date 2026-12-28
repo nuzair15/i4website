@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import { NAV, FOOTER } from "../lib/site.js";
+const main = NAV.filter((n) => n.children);
+const other = [
+  { label: "Home", href: "/" }, { label: "Education 5.0", href: "/education/" }, { label: "NPIM", href: "/npim/" },
+  { label: "News and media", href: "/news-media/" }, { label: "Connect", href: "/connect/" }, { label: "Imprint", href: "/imprint/" },
+];
+const sites = FOOTER.find((f) => f.title === "Our sites").links;
+---
+<Base title="Sitemap" description="Every page on the i4 Technologies website: Inform, Interact, Integrate, Innovate, Education 5.0, NPIM, news and contact.">
+<PageHead title="Sitemap" lead="Every page on this website." crumbs={[{ label: "Home", href: "/" }, { label: "Sitemap", href: "/sitemap/" }]} />
+<section class="band">
+  <div class="wrap">
+    <ul class="cols-4 cells">
+      {main.map((n) => (
+        <li>
+          <h2 class="h3"><a href={n.href}>{n.label}</a></h2>
+          <p>{n.blurb}</p>
+          <ul>{n.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}</ul>
+        </li>
+      ))}
+    </ul>
+    <div class="cols-2" style="margin-top:48px">
+      <div><h2 class="h3">More pages</h2><ul class="list">{other.map((o) => <li><a href={o.href}>{o.label}</a></li>)}</ul></div>
+      <div><h2 class="h3">Other i4 websites</h2><ul class="list">{sites.map((o) => <li><a href={o.href} rel="noopener">{o.label}</a></li>)}</ul></div>
+    </div>
+  </div>
+</section>
+</Base>
+<style>
+  .h3{font-size:21px}
+  .list{margin-top:12px;display:grid;gap:8px;padding-left:18px}
+</style>

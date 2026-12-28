@@ -1,0 +1,71 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import Pic from "../components/Pic.astro";
+// Captions come from the file names and page text of the previous i4techno.com. Add dates and headlines as they are confirmed.
+const articles = [
+  { t: "Online printed intelligence workshop held", o: "PrintWeek India, February 2025", href: "https://www.printweek.in/news/online-printed-intelligence-workshop-held-60133" },
+  { t: "Engine of growth of the 21st century", o: "Khaleej Times, January 2015", href: "https://www.khaleejtimes.com/uae/engine-of-growth-of-the-21st-century" },
+  { t: "Printed intelligence electronics is the next-gen technology, says Dr Umer Salim", o: "Middle East Chandrika, December 2022", href: "https://middleeastchandrika.com/2022/12/printed-intelligence-electronics-is-the-next-gen-technology-as-claimed-by-dr-umer-salim/" },
+  { t: "i4 Technologies introduces new possibilities of printed electronic technology", o: "Channel New", href: "https://channelnew.com/i-4-techonologies-introduces-new-possibilities-of-printed-electronic-tecnology/" },
+];
+const press = [
+  { f: "Khaleej-Times-1", c: "Khaleej Times" }, { f: "Khaleej-Times-2", c: "Khaleej Times" },
+  { f: "India-on-FastTrack-1", c: "India on FastTrack" }, { f: "India-on-FastTrack-2", c: "India on FastTrack" },
+  { f: "Malayala-Manorama", c: "Malayala Manorama" }, { f: "Madhyamam-UAE-edition-epaper", c: "Madhyamam, UAE edition" },
+  { f: "Middle-East-Chandrika", c: "Middle East Chandrika" }, { f: "Channel-New", c: "Channel New" },
+  { f: "2023-March-TKSLP", c: "Press coverage, March 2023" }, { f: "21102019-md-ga-14_page-0001", c: "Press coverage, October 2019" },
+];
+const events = [
+  { f: "WhatsApp-Image-2023-01-19-at-8.43.59-PM.bak_", c: "Asian Financial Forum, Hong Kong" },
+  { f: "WhatsApp-Image-2023-01-19-at-8.43.59-PM-1.bak_", c: "Asian Financial Forum, Hong Kong" },
+  { f: "PI-at-Finland-2-1", c: "Printed intelligence event, Finland" }, { f: "PI-at-Finland-5-1", c: "Printed intelligence event, Finland" },
+  { f: "PI-at-Finland-9-1", c: "Printed intelligence seminar, Finland" }, { f: "PI-at-Finland-12-1", c: "Printing pilot line, Finland" },
+  { f: "EU-Global-Event-2022", c: "EU global event, 2022" }, { f: "EU-Global-Event-2022-2", c: "EU global event, 2022" },
+  { f: "Dr.Umer-Salim-Guest-Speaker-from-India-for-the-Printed-Intellignce-Event-1", c: "Dr Umer Salim, guest speaker at a printed intelligence event" },
+  { f: "i4-Project-Meeting-with-coleagues-Dr.Raimo-and-Mr.Jaakko-1-2", c: "Project meeting with colleagues in Finland" },
+  { f: "Middle-East-Event-Meet", c: "Middle East event" }, { f: "i4-Advisory", c: "i4 advisory meeting" },
+  { f: "i4-Board-Members-1", c: "i4 board members" }, { f: "i4-Board-Members-2", c: "i4 board members" },
+  { f: "1677942166-0a7d1b63-6aa6-4439-90c9-cb1321f9574d-scaled", c: "i4 event" },
+  { f: "eda8604a-374b-485e-a2f8-05a81fa39359", c: "i4 event" }, { f: "6fc2d71a-ed65-4e35-b81c-88a22f1918ec", c: "i4 event" },
+  { f: "2054c8e4-8768-4aa6-805f-615c827eedea", c: "i4 event" }, { f: "4d767c59-c777-4af1-8904-44319153bef4", c: "i4 event" },
+];
+---
+<Base title="News and media" description="Press coverage of i4 Technologies and photographs from printed intelligence events in Finland, Europe, Hong Kong, the Middle East and India.">
+<PageHead title="News and media" lead="Press coverage of i4 Technologies and moments from printed intelligence events across Finland, Europe, Asia and the Middle East." crumbs={[{ label: "Home", href: "/" }, { label: "News and media", href: "/news-media/" }]} />
+
+<section class="band">
+  <div class="wrap">
+    <div class="section-intro"><h2>Articles</h2></div>
+    <div class="rows articles">
+      {articles.map((a) => <a class="row" href={a.href} rel="noopener"><b>{a.t}</b><span>{a.o}</span></a>)}
+    </div>
+  </div>
+</section>
+
+<section class="band mist">
+  <div class="wrap">
+    <div class="section-intro"><h2>In the press</h2><p class="lead muted">Select a clipping to open it full size.</p></div>
+    <ul class="gallery press">
+      {press.map((p) => <li><a href={`/img/press/${p.f}.webp`}><Pic src={`/img/press/thumb/${p.f}.webp`} alt={`${p.c} clipping`} /></a></li>)}
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="events">
+  <div class="wrap">
+    <div class="section-intro"><h2>Events</h2><p class="lead muted">Select a photo to open it full size.</p></div>
+    <ul class="gallery">
+      {events.map((e) => <li><a href={`/img/events/${e.f}.webp`}><Pic src={`/img/events/thumb/${e.f}.webp`} alt={e.c} /></a></li>)}
+    </ul>
+  </div>
+</section>
+
+<section class="band mist tight">
+  <div class="wrap split center">
+    <div><h2 class="h3">Media enquiries</h2><p class="muted" style="margin-top:10px">For interviews, images or information about i4 Technologies and the National Printed Intelligence Mission.</p></div>
+    <div><a class="btn btn-primary" href="/connect/?topic=Media">Contact the media team</a></div>
+  </div>
+</section>
+</Base>
+<style>.h3{font-size:clamp(20px,1.8vw,24px)}</style>

@@ -1,0 +1,18 @@
+# Old URLs -> current pages (one hop each). Netlify and Cloudflare Pages read this file;
+# on other hosts, set the same 301 redirects in the server or CDN configuration.
+/about/                   /inform/              301
+/advisory-governance/     /inform/#board        301
+/partnerships/            /interact/            301
+/industry/                /integrate/           301
+/technology/              /innovate/            301
+/innovation/              /ip-lead/             301
+/news/                    /news-media/          301
+/events/                  /news-media/#events   301
+/contact/                 /connect/             301
+# Technology detail pages withdrawn (confidential): send old links to the overview.
+/technology/*             /innovate/            301
+/science/                 /innovate/            301
+/glossary/                /innovate/            301
+/sources/                 /innovate/            301
+/interactive/*            /innovate/            301
+/videos/*                 /innovate/            301

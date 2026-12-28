@@ -1,0 +1,76 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import ContactBand from "../components/ContactBand.astro";
+import { DEVICES } from "../lib/content.js";
+---
+<Base title="Innovate: printed intelligence technology" description="Printed intelligence from i4 Technologies: Prinovation, printed flexible hybrid technology, four printed devices from RFID labels to solar film, printing methods and the markets they serve.">
+<PageHead title="Innovate" lead="Printed intelligence prints functional electronics on a wide variety of materials, giving low-cost, light-weight products. Printed electronics produces combinations of elements with more complex, or standalone, functions." asideTitle="Printing replaces most of conventional electronics production" aside="Elements, assembly, connections and wire crossings are all made by printing layers." crumbs={[{ label: "Home", href: "/" }, { label: "Innovate", href: "/innovate/" }]} />
+
+<section class="band" id="prinovation">
+  <div class="wrap split">
+    <div class="prose">
+      <h2 style="margin-top:0">Prinovation</h2>
+      <p>Conventional electronics starts with discrete components and builds modules on printed circuit boards through a complex assembly process. The boards themselves are made separately, to carry the components, connect them and route crossings between traces.</p>
+      <p><strong>Prinovation</strong>, from printing and innovation, is i4's name for the know-how of doing this on a printing platform. Conductors are printed together with the elements, and crossings are made by printing the layers on top of one another.</p>
+      <ul>
+        <li>No additional complex assembly processes</li>
+        <li>No junctions, so fewer points of failure</li>
+        <li>All-printed, for fast and cost-effective production</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Printed flexible hybrid technology</h3>
+      <p style="margin-top:12px">Silicon chips and other populated elements perform very well, and printed electronics may reach that level in the coming years. Until then, many products need printed electronics combined with conventional components. i4's hybrid approach has three parts:</p>
+      <ol class="trace" style="margin-top:22px">
+        <li><b>A printed module</b></li>
+        <li><b>A silicon element</b><span>The best case</span></li>
+        <li><b>A very simple interface</b><span>Simple to print, and simple to assemble</span></li>
+      </ol>
+      <p style="margin-top:20px" class="small muted">i4 combines conductive printed paper, cardboard or PET with silicon chips and SMD components, and offers circuit design, print design, prototyping, and low and mid volume products, with assembly in i4's associate lab.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="devices">
+  <div class="wrap">
+    <div class="section-intro"><h2>Four printed devices</h2><p class="lead">Each is printed on thin, flexible material and, where it needs more, joined to a silicon chip.</p></div>
+    <ul class="cols-4 devices" data-anim>
+      {DEVICES.map((d) => (
+        <li>
+          <span class="bob"><img src={`/img/3d/device-${d.id}.webp`} srcset={`/img/3d/device-${d.id}-450.webp 450w, /img/3d/device-${d.id}.webp 900w`} sizes="(max-width: 560px) 90vw, (max-width: 900px) 45vw, 300px" alt={`3D render of a printed ${d.name.startsWith("RFID") ? d.name : d.name.toLowerCase()}`} width="900" height="725" loading="lazy" decoding="async"></span>
+          <h3>{d.name}</h3><p>{d.lead}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="band mist">
+  <div class="wrap split center">
+    <div>
+      <h2>Flexible printed and hybrid electronics</h2>
+      <p class="lead" style="margin-top:18px">Conventional electronics offers many solutions. Printing adds large volumes, high precision and low cost. Flexible printed electronics combines electronic function with those advantages of printing, and is becoming one of the fastest-growing areas in electronics.</p>
+    </div>
+    <div class="rows">
+      <a class="row" href="/ip-lead/"><b>Research and IP</b><span>The innovation lifecycle, labs, incubation and intellectual property</span></a>
+      <a class="row" href="/u-u/"><b>Usability and utility</b><span>Flexiglow lighting and where printed intelligence is used every day</span></a>
+      <a class="row" href="/education/"><b>Learn printed intelligence</b><span>Education 5.0 programmes from certificate to doctorate</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="applications">
+  <div class="wrap">
+    <div class="section-intro"><h2>Where printed intelligence is used</h2><p class="lead muted">Light, thin and flexible electronics, made by printing, for products that conventional boards do not suit.</p></div>
+    <div class="cols-3">
+      <div><h3>Printing methods</h3><ul class="tags"><li>Screen printing</li><li>Flexography</li><li>Gravure</li><li>Offset lithography</li><li>Inkjet</li></ul></div>
+      <div><h3>Functional devices</h3><ul class="tags"><li>Thin-film transistors</li><li>Resistors and capacitors</li><li>Coils and antennas</li><li>Sensors and biosensors</li></ul></div>
+      <div><h3>Applications and markets</h3><ul class="tags"><li>Displays and lighting</li><li>Medical biosensors</li><li>Active and passive RFID</li><li>Credit and debit cards</li><li>Printed batteries</li><li>Photovoltaic films</li><li>Wearables</li><li>Smart packaging</li></ul></div>
+    </div>
+    <div class="cta"><a class="btn btn-primary" href="/connect/?topic=Technology%20and%20IP">Discuss a product</a><a class="btn btn-line" href="/integrate/#industry">Work with i4 on manufacturing</a></div>
+  </div>
+</section>
+<ContactBand topic="Technology and IP" />
+</Base>
+<style>.bob{display:block}</style>

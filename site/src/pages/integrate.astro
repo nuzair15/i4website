@@ -1,0 +1,110 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import ContactBand from "../components/ContactBand.astro";
+import Ecosystem from "../components/Ecosystem.astro";
+import Pic from "../components/Pic.astro";
+const framework = ["Research", "Pilot line", "Industrial line", "Supply chain", "OEM", "Exports"];
+const verticals = ["Defence", "Medical technologies", "Automotive and electric vehicles", "Energy storage and clean energy", "Lighting and displays", "Communication and space", "Wearable devices", "Organic photovoltaics"];
+const sectors = ["Automotive", "Healthcare", "Defence", "Energy", "Construction", "Consumer electronics", "Space", "Marine", "Railways", "Agriculture", "Education", "Smart packaging"];
+const products = ["Flexible displays", "Printed sensors", "Medical devices", "Printed batteries", "Smart packaging", "Automotive electronics", "Defence systems", "Energy devices", "Smart labels"];
+const services = [
+  { t: "Training and skilling", s: "Workforce programmes for new and existing staff" },
+  { t: "Contract and applied research", s: "Research on your materials, devices or processes" },
+  { t: "Product design and prototyping", s: "Circuit design, print design and prototype production" },
+  { t: "Pilot production", s: "Low and mid volume products before full scale-up" },
+  { t: "Technology transfer", s: "Proven processes moved into your production" },
+  { t: "OEM and ODM", s: "Manufacturing for and with brand owners" },
+  { t: "Manufacturing clusters and parks", s: "Training, pilots and production on one site" },
+  { t: "Consultancy", s: "Strategy, process selection and market entry" },
+];
+const models = [
+  { t: "Technology transfer", s: "Proven processes moved from the lab to partner production" },
+  { t: "Royalties", s: "Partners using i4 technology share revenue with i4" },
+  { t: "Manufacturing rights", s: "Rights to produce printed products in a defined market" },
+  { t: "Public–private partnerships", s: "Programmes with government and industry together" },
+  { t: "Industrial parks", s: "Clusters where training, pilots and production share one site" },
+];
+const moments = [
+  { src: "/img/events/EU-Global-Event-2022-2.webp", alt: "European Union global event of printed intelligence and flexible electronics, October 2022" },
+  { src: "/img/events/Middle-East-Event-Meet.webp", alt: "Middle East event of printed intelligence and flexible electronics, 2019" },
+  { src: "/img/events/i4-Board-Members-1.webp", alt: "i4 board members" },
+  { src: "/img/events/i4-Advisory.webp", alt: "An i4 advisory meeting" },
+];
+---
+<Base title="Integrate: the ecosystem and Industry 5.0" description="How i4 Technologies integrates knowledge, education, research and industry: the 14-stage printed intelligence ecosystem, Industry 5.0 manufacturing, services to industry and commercialisation models.">
+<PageHead title="Integrate" lead="i4's knowledge intelligence becomes products, applications and solutions, with domain experts from every technology stream, for government and corporate partners worldwide." asideTitle="Integration Focal Center" aside="Where i4 brings experts, partners and programmes together, from the classroom to the production line." crumbs={[{ label: "Home", href: "/" }, { label: "Integrate", href: "/integrate/" }]} />
+
+<section class="band dark" id="ecosystem">
+  <div class="wrap">
+    <div class="section-intro"><h2>The printed intelligence ecosystem</h2><p class="lead">Fourteen stages in three phases, joined like a printed trace: knowledge intelligence, business integration and global leadership.</p></div>
+    <Ecosystem />
+  </div>
+</section>
+
+<section class="band" id="industry">
+  <div class="wrap">
+    <div class="section-intro"><h2>Manufacturing and Industry 5.0</h2><p class="lead muted">i4 helps manufacturers and MSMEs adopt printed intelligence, from a first pilot line to industrial production and export. Industry 5.0 puts people at the centre of AI-assisted, sustainable production.</p></div>
+    <ol class="htrace">{framework.map((s) => <li>{s}</li>)}</ol>
+  </div>
+</section>
+
+<section class="band mist">
+  <div class="wrap split">
+    <div>
+      <h2>Why printed manufacturing</h2>
+      <ul class="why">
+        <li>Reduces energy use</li>
+        <li>Enables greener, more sustainable manufacturing</li>
+        <li>Supports human-centric Industry 5.0 design</li>
+        <li>Replaces most of the assembly steps of conventional electronics with printing</li>
+        <li>Runs roll to roll on high-volume printing presses</li>
+      </ul>
+      <div class="cta"><a class="btn btn-line" href="/innovate/">About the technology</a></div>
+    </div>
+    <div>
+      <h3>Products</h3>
+      <ul class="tags">{products.map((p) => <li>{p}</li>)}</ul>
+      <h3 style="margin-top:32px">Sectors</h3>
+      <ul class="tags">{sectors.map((p) => <li>{p}</li>)}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap">
+    <div class="section-intro"><h2>Priority application verticals</h2><p class="lead">Centres of Excellence are planned in eight high-impact domains, each building a skilled workforce, localising global technology and attracting cross-border collaboration.</p></div>
+    <ul class="cols-4 cells">{verticals.map((v) => <li><h3>{v}</h3></li>)}</ul>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="section-intro"><h2>What i4 provides to industry</h2></div>
+    <ul class="cols-4 cells">{services.map((s) => <li><h3>{s.t}</h3><p>{s.s}</p></li>)}</ul>
+  </div>
+</section>
+
+<section class="band mist" id="commercialisation">
+  <div class="wrap split">
+    <div>
+      <h2>Commercialisation models</h2>
+      <p class="lead muted" style="margin-top:16px">How industry and government take printed intelligence to market with i4.</p>
+      <div class="cta"><a class="btn btn-primary" href="/connect/?topic=Industry%20and%20manufacturing">Talk to i4 about manufacturing</a></div>
+    </div>
+    <div class="rows">{models.map((m) => <div><b>{m.t}</b><p>{m.s}</p></div>)}</div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="section-intro"><h2>Integration in practice</h2><p class="lead muted">Events, board and advisory meetings where i4 brings partners together.</p></div>
+    <ul class="gallery">{moments.map((m) => <li><figure><Pic src={m.src} alt={m.alt} /></figure></li>)}</ul>
+    <div class="cta"><a class="btn btn-line" href="/news-media/#events">All events</a></div>
+  </div>
+</section>
+<ContactBand title="Start a printed electronics line" text="Manufacturers, MSMEs and industrial park developers can talk to i4 about pilot lines, technology transfer and workforce training." topic="Industry and manufacturing" />
+</Base>
+<style>
+  .why{padding-left:20px;margin:20px 0 0}.why li+li{margin-top:10px}
+</style>

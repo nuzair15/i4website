@@ -1,0 +1,71 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import ContactBand from "../components/ContactBand.astro";
+const usability = [
+  { t: "Edge-blending seamless open wall system", s: "Large lit surfaces built from panels that join without visible seams" },
+  { t: "Magnification lens", s: "Magnification up to 5 microns" },
+  { t: "ESFL", s: "Energy Saving Flexible Lamps" },
+];
+const applications = [
+  "Energy-saving ambient lighting", "Ultra energy-saving solar lighting", "Backlit and animated in-store displays and posters",
+  "Backlit and animated window displays", "Interior and exterior signage", "Highway lighting, signage and bus shelters",
+  "Ultra-thin portable backlights for X-ray and MRI reports, and eye clinics", "Backlit drawing and architecture tables",
+  "Low-intensity flexible map readers for security forces", "Interior lighting for buses, rail coaches, cruise liners, boats and aircraft",
+  "Backlights for automotive gauges and clocks", "Backlights for watches, handheld devices, touch screens, laptops and phones",
+  "Floor, pathway and exit signs for cinemas and convention halls", "Backlit photo frames and ultra-thin backlit whiteboards",
+  "Backlit timetables for buses and railways", "High-visibility safety garments for police, airports, defence, roads and sport",
+  "Backlit posters and garments for events", "Gifts and promotional items", "Energy-saving educational toys and projects",
+];
+const everyday = [
+  { t: "Aircraft", items: ["Cockpit instruments and panels", "Emergency exit markers and signs", "Formation lighting", "Night-vision compatibility"] },
+  { t: "Architecture", items: ["Emergency exits and signs", "Elevators", "Animated and fixed advertising"] },
+  { t: "Automotive", items: ["Dashboards and instruments", "Logos and trim", "Passenger comfort lighting", "Running-board lighting", "Warning triangles", "Engine and boot lighting"] },
+  { t: "Home", items: ["Low-profile night lights", "Analogue and digital clocks", "White goods", "Keyboards and safety lighting"] },
+  { t: "Medical equipment", items: ["Membrane switches", "Indicator lights", "Conformal lighting for drips", "Ophthalmoscopes", "Portable X-ray viewing"] },
+  { t: "Defence", items: ["Night-vision compatibility", "Sights", "Note pads", "Discreet torches", "Map lighting"] },
+  { t: "Handheld devices", items: ["Analogue and digital watches", "Phone displays and keypads", "Portable radio displays"] },
+  { t: "Ships", items: ["Low-level emergency exit markers", "Bridge lighting", "Membrane keyboards", "Instruments and controls"] },
+  { t: "Apparel", items: ["Safety vests and arm bands", "Cycling headgear", "Illuminated footwear"] },
+  { t: "Display and advertising", items: ["Animated and fixed", "Motion-sensing", "Flexible wrap-around, indoors and out"] },
+  { t: "Rail and coaches", items: ["Low-level emergency lighting", "Instrument panels", "Night and reading lights", "Advertising inside and out"] },
+];
+---
+<Base title="Usability and utility: Flexiglow" description="Flexiglow printed lighting from i4 Technologies: thin, flexible, energy-saving lamps for signage, displays, transport, medical equipment, apparel and everyday products.">
+<PageHead title="Usability and utility" lead="Printed lighting that is thin, flexible and energy-saving. Flexiglow brings printed intelligence into products people use every day." asideTitle="Flexiglow" aside="Energy-saving flexible lamps, printed on film." crumbs={[{ label: "Home", href: "/" }, { label: "Innovate", href: "/innovate/" }, { label: "Usability and utility", href: "/u-u/" }]} />
+
+<section class="band">
+  <div class="wrap split center">
+    <div>
+      <h2>What Flexiglow makes possible</h2>
+      <p class="lead muted" style="margin-top:16px">Light that bends with the surface it sits on, uses little power and fits where a conventional lamp cannot.</p>
+      <ol class="trace" style="margin-top:26px">{usability.map((u) => <li><b>{u.t}</b><span>{u.s}</span></li>)}</ol>
+    </div>
+    <div class="render"><img src="/img/3d/device-lighting.webp" alt="3D render of a printed flexible lighting film" width="900" height="725" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<section class="band mist">
+  <div class="wrap">
+    <div class="section-intro"><h2>Applications of Flexiglow</h2><p class="lead muted">From shop windows to hospital wards, printed light replaces bulky fittings.</p></div>
+    <ul class="tags apps">{applications.map((a) => <li>{a}</li>)}</ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="section-intro"><h2>Flexiglow in everyday use</h2><p class="lead muted">A partial list of today's and tomorrow's uses.</p></div>
+    <ul class="cols-4 cells">
+      {everyday.map((g) => <li><h3>{g.t}</h3><ul>{g.items.map((i) => <li>{i}</li>)}</ul></li>)}
+    </ul>
+    <div class="cta"><a class="btn btn-primary" href="/connect/?topic=Technology%20and%20IP">Discuss a lighting product</a><a class="btn btn-line" href="/innovate/#devices">See all printed devices</a></div>
+  </div>
+</section>
+<ContactBand topic="Technology and IP" />
+</Base>
+<style>
+  .render{border-radius:var(--r);overflow:hidden;background:var(--indigo)}
+  .render img{width:100%;aspect-ratio:900/725;object-fit:contain;transition:transform .7s var(--ease)}
+  .render:hover img{transform:scale(1.04) rotate(-1deg)}
+  .apps{gap:10px 12px}
+</style>

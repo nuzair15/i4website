@@ -1,0 +1,73 @@
+---
+// The homepage printed-label object: a rendered printed RFID label.
+// Hover (or focus) tilts it towards the pointer, draws callouts to its parts and sends radio waves out of the antenna.
+// Coordinates are in the render's own pixel space (1600 x 1400).
+// Points are measured on the render's pixels (a silver trace, the bare film, the bridge, the chip).
+// Each label sits centred over or under its part, inside the render, joined by a straight pin like a test probe.
+const parts = [
+  { id: "antenna", x: 1153, y: 447, ly: 80, label: "Printed silver antenna" },
+  { id: "bridge", x: 400, y: 742, ly: 90, label: "Printed insulating bridge" },
+  { id: "chip", x: 530, y: 985, ly: 1290, label: "Silicon chip" },
+  { id: "film", x: 1283, y: 563, ly: 980, label: "Thin, flexible film" },
+];
+const W = 1600, H = 1400;
+const pct = (v: number, of: number) => `${(v / of) * 100}%`;
+const path = (p: typeof parts[number]) => `M${p.x} ${p.y} L${p.x} ${p.ly}`;
+---
+<div class="hero-object" id="hero-object" data-anim>
+  <div class="tilt">
+    <div class="float">
+      <img src="/img/3d/hero-rfid-label.webp" srcset="/img/3d/hero-rfid-label-800.webp 800w, /img/3d/hero-rfid-label.webp 1600w" sizes="(max-width: 860px) 92vw, 640px" alt="3D render of a printed RFID label: a silver antenna printed on clear flexible film, joined to a silicon chip" width="1600" height="1400" loading="lazy" decoding="async">
+      <svg class="overlay" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+        <g class="waves">
+          {[0, 1, 2].map((i) => <ellipse cx="820" cy="620" rx="210" ry="125" style={`--d:${i * 0.8}s`} />)}
+        </g>
+        <g class="leaders">{parts.map((p) => <path d={path(p)} pathLength="1" />)}</g>
+        <g class="pads">{parts.map((p) => <g><circle class="halo" cx={p.x} cy={p.y} r="22" /><circle cx={p.x} cy={p.y} r="9" /></g>)}</g>
+      </svg>
+      {parts.map((p, i) => <span class="callout" style={`left:${pct(p.x, W)};top:${pct(p.ly, H)};--i:${i}`} aria-hidden="true">{p.label}</span>)}
+    </div>
+  </div>
+</div>
+<style>
+  .hero-object{position:relative;width:100%;max-width:min(640px,66vh);justify-self:end;perspective:1400px;touch-action:pan-y}
+  .tilt{transform:rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg));transition:transform .5s var(--ease);transform-style:preserve-3d;will-change:transform}
+  .hero-object.live .tilt{transition:transform .12s linear}
+  .float{position:relative}
+  .float img{width:100%;filter:drop-shadow(0 34px 44px rgba(7,4,80,.45))}
+  .overlay{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+  .pads circle{fill:#fff;stroke:var(--flare);stroke-width:5}
+  .pads .halo{fill:rgba(255,138,0,.18);stroke:none;transform-box:fill-box;transform-origin:center}
+  .leaders path{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s var(--ease)}
+  .waves ellipse{fill:none;stroke:var(--cyan);stroke-width:5;opacity:0;transform-box:fill-box;transform-origin:center}
+  .callout{position:absolute;translate:-50% -50%;white-space:nowrap;font:600 14px/1 var(--display);color:var(--ink);background:#fff;padding:9px 12px;border-radius:4px;border-left:3px solid var(--flare);box-shadow:0 10px 24px -10px rgba(7,4,80,.5);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .4s var(--ease);transition-delay:calc(var(--i) * 60ms)}
+  .hero-object:is(:hover,.on) .leaders path{stroke-dashoffset:0}
+  .hero-object:is(:hover,.on) .callout{opacity:1;transform:none}
+  @media(prefers-reduced-motion:no-preference){
+    .hero-object.is-live .float{animation:drift 9s ease-in-out 1.2s infinite alternate}
+    @keyframes drift{to{transform:translateY(-10px)}}
+    .hero-object:is(:hover,.on) .pads .halo{animation:halo 2.8s ease-out infinite}
+    @keyframes halo{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+    .hero-object:is(:hover,.on) .waves ellipse{animation:wave 2.4s ease-out var(--d) infinite}
+    @keyframes wave{0%{transform:scale(.35);opacity:.95}100%{transform:scale(2.2);opacity:0}}
+  }
+  @media(max-width:860px){.hero-object{max-width:460px;justify-self:center}.callout{display:none}.leaders{display:none}}
+</style>
+<script>
+  const el = document.getElementById("hero-object");
+  const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if (el && fine && !calm) {
+    let raf = 0;
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => { el.style.setProperty("--rx", `${x * 16}deg`); el.style.setProperty("--ry", `${-y * 12}deg`); });
+      el.classList.add("live");
+    });
+    el.addEventListener("pointerleave", () => { el.classList.remove("live"); el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); });
+  }
+  // On touch screens a tap shows the parts.
+  if (el && !fine) el.addEventListener("click", () => el.classList.toggle("on"));
+</script>

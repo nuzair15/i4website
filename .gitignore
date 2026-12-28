@@ -1,0 +1,7 @@
+node_modules/
+.astro/
+dist/
+
+# Source assets or archives kept outside the repository
+site.zip
+removed from site (confidential)/

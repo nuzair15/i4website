@@ -1,0 +1,9 @@
+---
+// An image whose width and height come from src/data/media.json, so the page never shifts while it loads.
+import media from "../data/media.json";
+interface Props { src: string; alt: string; eager?: boolean; class?: string }
+const { src, alt, eager = false, class: cls } = Astro.props;
+const dims = (media as Record<string, number[]>)[src];
+if (!dims) throw new Error(`Pic: no size recorded for ${src}. Add it to src/data/media.json.`);
+---
+<img src={src} alt={alt} width={dims[0]} height={dims[1]} class={cls} loading={eager ? "eager" : "lazy"} decoding="async" fetchpriority={eager ? "high" : undefined}>

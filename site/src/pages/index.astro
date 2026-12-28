@@ -1,0 +1,282 @@
+---
+import Base from "../layouts/Base.astro";
+import Ecosystem from "../components/Ecosystem.astro";
+import ContactBand from "../components/ContactBand.astro";
+import HeroLabel from "../components/HeroLabel.astro";
+import Split from "../components/Split.astro";
+import Fill from "../components/Fill.astro";
+import { DEVICES } from "../lib/content.js";
+const SECTORS = ["Healthcare", "Defence", "Automotive", "Aerospace", "Energy", "Smart packaging"];
+// The four i's: each card opens on hover and swaps the hero's background to its own photo.
+const four = [
+  { n: "Inform", href: "/inform/", k: "Who we are", s: "Our vision and mission, the founder, the board and the i4 group across three countries.", img: "/img/events/i4-Board-Members-1.webp" },
+  { n: "Interact", href: "/interact/", k: "Our story", s: "Twenty years of technology transfer, our partners, and how a partnership with i4 starts.", img: "/img/events/Middle-East-Event-Meet.webp" },
+  { n: "Integrate", href: "/integrate/", k: "The ecosystem", s: "Fourteen stages from knowledge to global markets, Industry 5.0 and services to industry.", img: "/img/lab-line.webp" },
+  { n: "Innovate", href: "/innovate/", k: "The technology", s: "Printed intelligence, research and IP, and where printed electronics is used every day.", img: "/img/events/PI-at-Finland-12-1.webp" },
+];
+---
+<Base title="Home" description="i4 Technologies builds the printed intelligence ecosystem: Education 5.0, research and innovation, pilot manufacturing and Industry 5.0, across Finland, India and the UAE.">
+  <link slot="preload" rel="preload" as="image" href="/video/hero-poster.webp" type="image/webp" fetchpriority="high">
+<section class="hero">
+  <video class="hero-video" id="hero-video" muted loop playsinline preload="none" poster="/video/hero-poster.webp" width="1280" height="720" aria-hidden="true">
+    <source src="/video/hero.webm" type="video/webm">
+    <source src="/video/hero.mp4" type="video/mp4">
+  </video>
+  <div class="swaps" aria-hidden="true">{four.map((f) => <img data-src={f.img} alt="" decoding="async">)}</div>
+  <div class="hero-main" data-hero-parallax>
+    <h1><Split text="Building the future through printed intelligence" /></h1>
+    <div class="cta"><a class="btn btn-primary" href="/innovate/">Explore the technology</a><a class="btn btn-line" href="/interact/#partners">Partner with i4</a></div>
+  </div>
+  <button class="video-toggle" id="video-toggle" type="button" aria-pressed="false" hidden><span class="sr">Pause background video</span><i aria-hidden="true"></i></button>
+  <nav class="cards" aria-label="i4: inform, interact, integrate, innovate">
+    {four.map((f, i) => (
+      <a class="card" href={f.href} style={`--d:${i}`}>
+        <span class="num">0{i + 1}</span>
+        <b class="title"><em>{f.n[0]}</em>{f.n.slice(1)}</b>
+        <span class="desc"><span class="kicker">{f.k}</span><span class="text">{f.s}</span><span class="go">Explore {f.n.toLowerCase()}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></span>
+      </a>
+    ))}
+  </nav>
+</section>
+
+<section class="band statement">
+  <div class="wrap">
+    <Fill as="p" text="i4 Technologies takes printed electronics from research to classrooms to factories, across Finland, India and the UAE." />
+    <ol class="path" aria-label="The i4 pathway" data-reveal>
+      <li>Education 5.0</li><li>Skilling</li><li>MSME</li><li>Industry 5.0</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band dark anatomy">
+  <div class="wrap">
+    <div class="split center">
+      <div>
+        <h2 data-reveal>Inside a printed label</h2>
+        <p class="lead" style="margin-top:18px">A silver antenna is printed onto thin, flexible film and joined to a silicon chip. The same printing makes sensors, lights and solar cells on plastic, paper or cardboard, and replaces most of the assembly that conventional electronics needs.</p>
+        <p class="hint">Point at the label to see its parts.</p>
+        <div class="cta"><a class="btn btn-line" href="/innovate/#prinovation">How printing replaces assembly</a></div>
+      </div>
+      <div data-parallax="0.08"><HeroLabel /></div>
+    </div>
+    <h3 class="sub-h" data-reveal>Four printed devices</h3>
+    <ul class="cols-4 devices" data-anim>
+      {DEVICES.map((d) => (
+        <li data-parallax={["0.03", "0.07", "0.05", "0.09"][DEVICES.indexOf(d)]}><a href="/innovate/#devices">
+          <span class="bob"><img src={`/img/3d/device-${d.id}.webp`} srcset={`/img/3d/device-${d.id}-450.webp 450w, /img/3d/device-${d.id}.webp 900w`} sizes="(max-width: 560px) 90vw, (max-width: 900px) 45vw, 300px" alt="" width="900" height="725" loading="lazy" decoding="async"></span>
+          <h4>{d.name}</h4><p>{d.lead}</p>
+        </a></li>
+      ))}
+    </ul>
+    <div class="sectors">
+      <h3>Sectors</h3>
+      <div class="marquee">
+        {[0, 1, 2].map((copy) => (
+          <ul class="mq-track" aria-hidden={copy ? "true" : undefined}>{SECTORS.map((s) => <li>{s}</li>)}</ul>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band identity">
+  <div class="wrap split wide-left center">
+    <div>
+      <h2 class="vision" data-reveal>Global leadership in printed intelligence</h2>
+      <p class="lead muted" style="margin-top:18px">Our mission is to create, educate, innovate and commercialise printed intelligence for a sustainable, inclusive economy.</p>
+      <div class="cta"><a class="btn btn-line" href="/inform/">Vision, board and the i4 group</a></div>
+    </div>
+    <a class="founder" href="/inform/#founder" data-reveal style="--d:2">
+      <span class="ph"><img src="/img/founder.webp" srcset="/img/founder-360.webp 360w, /img/founder.webp 640w" sizes="190px" alt="Dr Umer Salim, founder of i4 Technologies" width="640" height="960" loading="lazy" decoding="async"></span>
+      <span class="txt"><b>Dr Umer Salim</b><span>Founder and Principal. Technologist, educator and innovator.</span><em>About the founder</em></span>
+    </a>
+  </div>
+</section>
+
+<section class="band dark" id="ecosystem">
+  <div class="wrap">
+    <div class="section-intro" data-reveal><h2>One trace from knowledge to global markets</h2>
+    <p class="lead">Every i4 programme follows the same path, the way a printed trace connects each part of a circuit.</p></div>
+    <div data-reveal style="--d:2"><Ecosystem compact /></div>
+  </div>
+</section>
+
+<section class="band mist">
+  <div class="wrap split">
+    <div>
+      <h2>Education 5.0: from first certificate to doctorate</h2>
+      <p class="lead muted" style="margin-top:18px">Programmes built with industry, so that skills lead to jobs on real production lines.</p>
+      <ol class="trace" style="margin-top:32px" data-reveal>
+        <li><b>Certification</b><span>Short skilling courses</span></li><li><b>Diploma</b><span>Six-month programmes</span></li><li><b>Degree</b></li>
+        <li><b>Postgraduate</b></li><li><b>PhD</b></li><li><b>Executive education</b><span>For industry leaders</span></li>
+      </ol>
+      <div class="cta"><a class="btn btn-line" href="/education/">Explore the programmes</a></div>
+    </div>
+    <div>
+      <h2>Commercialisation</h2>
+      <p class="lead muted" style="margin-top:18px">Ways for industry and government to take printed intelligence to market.</p>
+      <div class="rows" style="margin-top:32px" data-reveal>
+        <div><b>Technology transfer</b><p>Proven processes moved from the lab to partner production.</p></div>
+        <div><b>Royalties</b><p>Partners using i4 technology share revenue with i4.</p></div>
+        <div><b>Manufacturing rights</b><p>Rights to produce printed products in a defined market.</p></div>
+        <div><b>Public–private partnerships</b><p>Programmes with government and industry together.</p></div>
+        <div><b>Industrial parks</b><p>Clusters where training, pilots and production share one site.</p></div>
+      </div>
+      <div class="cta"><a class="btn btn-line" href="/integrate/#commercialisation">How we work with industry</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band record">
+  <div class="wrap split center">
+    <figure class="photo"><img data-parallax="-0.06" style="scale:1.12" src="/img/lab-line.webp" alt="Visitors at a printing pilot line in a Finnish laboratory" width="1400" height="1050" loading="lazy" decoding="async"></figure>
+    <div>
+      <h2>Rooted in Finland, built for India and the Gulf</h2>
+      <p class="lead muted" style="margin-top:18px">i4's European base in Tampere works with research and industry partners, while its teams in India and the UAE take printed intelligence into classrooms and factories.</p>
+      <dl class="facts" data-reveal>
+        <div><dt>2005</dt><dd>i4 starts as a technology-transfer facilitator</dd></div>
+        <div><dt data-count="3">3</dt><dd>countries in one ecosystem: Finland, India and the UAE</dd></div>
+        <div><dt data-count="110" data-suffix="+">110+</dt><dd>students and faculty at a hands-on workshop run with Kerala's Additional Skill Acquisition Programme (ASAP), January 2025</dd></div>
+      </dl>
+      <p class="press">Covered by <a href="https://www.printweek.in/news/online-printed-intelligence-workshop-held-60133" rel="noopener">PrintWeek India</a> and <a href="https://www.khaleejtimes.com/uae/engine-of-growth-of-the-21st-century" rel="noopener">Khaleej Times</a>.</p>
+      <div class="cta"><a class="btn btn-line" href="/interact/#history">Read our story</a><a class="btn btn-line" href="/news-media/">News and events</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="drift-band" data-drift aria-hidden="true"><span>Inform. Interact.</span><span>Integrate. Innovate.</span></div>
+
+<ContactBand />
+</Base>
+
+<style>
+  .hero{--top-pad:0px;--card-h:168px;position:relative;isolation:isolate;overflow:clip;color:#fff;background:#140E78;height:100svh;min-height:680px;padding-inline:var(--gut);display:flex;flex-direction:column}
+  .hero-video,.swaps img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;z-index:-3}
+  html.motion .hero-video{animation:hero-zoom 2.4s var(--spring) both}
+  @keyframes hero-zoom{from{transform:scale(1.12)}}
+  .swaps img{z-index:-2;opacity:0;transform:scale(1.06);transition:opacity .6s ease,transform 1.4s var(--spring)}
+  .swaps img.is-active{opacity:1;transform:none}
+  .hero-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:var(--card-h)}
+  /* A flat 10% navy overlay darkens the video and the card photos, so the white type stands out; the soft shadow helps on light frames. */
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(7,11,38,.1);pointer-events:none}
+  @media(max-width:760px){.hero::before{background:linear-gradient(180deg,rgba(7,11,38,.45) 0%,rgba(7,11,38,.3) 45%,rgba(7,11,38,.55) 100%)}}
+  .hero h1{font:700 clamp(34px,5vw,84px)/1.02 var(--display);letter-spacing:-.035em;text-transform:uppercase;max-width:24ch;text-shadow:0 1px 3px rgba(7,11,38,.35),0 2px 16px rgba(7,11,38,.2)}
+  @media(min-width:900px){.hero h1{font-size:clamp(30px,3.5vw,72px);max-width:none;white-space:nowrap}}
+  .hero .card{text-shadow:0 1px 3px rgba(7,11,38,.35)}
+  .hero-main .cta{justify-content:center;margin-top:clamp(24px,4vh,40px)}
+  .hero .btn-line{color:#fff}
+  .hero .btn-line:hover{background:rgba(255,255,255,.1)}
+  .video-toggle{display:none}
+  .video-toggle:not([hidden]){display:grid;place-items:center;position:absolute;right:var(--gut);top:calc(var(--head) + 24px);width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;transition:border-color .2s,background-color .2s}
+  .video-toggle:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+  .video-toggle i{width:12px;height:14px;border-left:4px solid currentColor;border-right:4px solid currentColor}
+  .video-toggle[aria-pressed="true"] i{width:0;height:0;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent currentColor;margin-left:3px}
+  /* The four i's: cards along the hero's foot that rise on hover or focus. */
+  .cards{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}
+  .card{display:flex;flex-direction:column;gap:12px;height:var(--card-h);overflow:hidden;padding:24px clamp(18px,2vw,34px) 30px;color:#fff;text-decoration:none;border-top:1px solid rgba(255,255,255,.25);border-right:1px solid rgba(255,255,255,.25);transition:height .65s var(--spring),background-color .45s ease}
+  .card:last-child{border-right:0}
+  .card .num{font:600 15px var(--display);letter-spacing:.1em;transform-origin:left top;transition:transform .45s var(--spring)}
+  .card .title{font:700 clamp(28px,2.9vw,48px)/1.05 var(--display);letter-spacing:-.02em;text-transform:uppercase;transform-origin:left top;transition:transform .45s var(--spring)}
+  .card em{font-style:normal;color:var(--cyan)}
+  .card .desc{display:block;margin-top:auto;opacity:0;transform:translateY(14px);transition:opacity .45s ease .12s,transform .5s var(--spring) .12s}
+  .card .kicker{display:block;font:600 13px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+  .card .text{display:block;font-weight:300;font-size:17px;line-height:1.6;color:rgba(255,255,255,.92);margin-bottom:16px}
+  .card .go{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--display);letter-spacing:.12em;text-transform:uppercase}
+  .card svg{width:16px;height:16px;transition:transform .3s var(--spring)}
+  .card:is(:hover,:focus-visible){height:calc(var(--card-h) + 150px);background:rgba(50,39,255,.55)}
+  .card:is(:hover,:focus-visible) .title{transform:scale(1.12)}
+  .card:is(:hover,:focus-visible) .num{transform:scale(1.2)}
+  .card:is(:hover,:focus-visible) .desc{opacity:1;transform:none}
+  .card:is(:hover,:focus-visible) svg{transform:translateX(4px)}
+  .card:focus-visible{outline-offset:-3px}
+  html.motion .card{animation:card-up 1.1s var(--spring) both;animation-delay:calc(.5s + var(--d) * .09s)}
+  @keyframes card-up{from{opacity:0;transform:translateY(56px)}}
+  @media(max-width:1100px){
+    .hero{height:auto;min-height:100svh}
+    .hero-main{padding:calc(var(--head) + 48px) 0 48px}
+    .cards{position:static;grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:calc(var(--gut) * -1)}
+    .card,.card:is(:hover,:focus-visible){height:auto;min-height:120px;background:transparent}
+    .card:nth-child(2){border-right:0}
+    .card .desc{display:none}
+    .card:is(:hover,:focus-visible) .title{transform:none}
+  }
+  @media(max-width:560px){.card{padding:18px}.card .title{font-size:26px}.video-toggle:not([hidden]){top:calc(var(--head) + 14px)}}
+  /* Statement: the giant sentence that fills in, then the pathway. */
+  .statement{padding-block:clamp(88px,14vh,160px)}
+  .path{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 0;margin:clamp(32px,4vw,48px) 0 0;padding:0;list-style:none;font:600 15px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
+  .path li{display:flex;align-items:center}
+  .path li+li::before{content:"";width:26px;height:2px;background:var(--cyan);margin-inline:12px}
+  .anatomy .hint{margin-top:14px;color:#9EA6CC;font-size:15px}
+  @media(hover:none){.anatomy .hint{display:none}}
+  .founder{display:block;background:var(--mist);border-radius:var(--r);overflow:hidden;align-self:start;color:var(--ink);text-decoration:none;border:1px solid var(--line);transition:transform .25s var(--ease),box-shadow .3s}
+  .founder:hover{transform:translateY(-3px);box-shadow:0 18px 36px -26px rgba(11,18,51,.35)}
+  .founder .ph{display:block;overflow:hidden}
+  .founder img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 12%;transition:transform .7s var(--ease)}
+  .founder:hover img{transform:scale(1.04)}
+  .founder .txt{display:block;padding:22px 24px 26px}
+  .founder b{display:block;font:600 22px/1.2 var(--display)}
+  .founder .txt>span{display:block;color:var(--slate);margin-top:6px}
+  .founder em{display:inline-block;margin-top:14px;font-style:normal;font-weight:700;color:var(--indigo);background:linear-gradient(var(--flare),var(--flare)) 0 100%/0 2px no-repeat;transition:background-size .3s}
+  .founder:hover em{background-size:100% 2px}
+  @media(max-width:560px){.founder{grid-template-columns:minmax(0,104px) minmax(0,1fr)}.founder img{min-height:0}.founder .txt{padding:16px 16px 18px}.founder b{font-size:19px}.founder .txt>span{font-size:var(--fs-xs)}}
+  .bob{display:block}
+  .sub-h{margin-top:clamp(56px,7vw,96px);padding-top:clamp(32px,4vw,48px);border-top:1px solid rgba(255,255,255,.14);font-size:clamp(22px,2vw,26px);margin-bottom:clamp(24px,3vw,36px)}
+  .devices h4{margin-top:10px;display:flex;align-items:baseline;gap:10px;font-size:clamp(18px,1.5vw,21px);letter-spacing:-.01em}
+  .devices h4::before{content:"";width:8px;height:8px;border-radius:50%;transform:translateY(-.15em);background:var(--cyan);flex:none;transition:transform .3s var(--ease)}
+  .devices li:hover h4::before{transform:translateY(-.15em) scale(1.5)}
+  /* Sectors: one quiet line of names drifting left, dots in cyan, edges faded. */
+  .sectors{margin-top:clamp(40px,5vw,64px);display:flex;align-items:center;gap:clamp(16px,3vw,40px);padding-block:20px;border-block:1px solid rgba(255,255,255,.14)}
+  .sectors h3{flex:none;font-size:var(--fs-sm);color:#C3C8E4;font-weight:600;letter-spacing:0}
+  .marquee{flex:1;min-width:0;display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .mq-track{flex:none;display:flex;margin:0;padding:0;list-style:none;font:500 clamp(18px,1.7vw,24px)/1.2 var(--display);letter-spacing:-.01em;white-space:nowrap}
+  .mq-track li{display:flex;align-items:center}
+  .mq-track li::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);margin-inline:clamp(20px,2.4vw,36px)}
+  html.motion .mq-track{animation:mq 32s linear infinite}
+  html.motion .marquee:hover .mq-track{animation-play-state:paused}
+  @keyframes mq{to{transform:translateX(-100%)}}
+  html:not(.motion) .marquee{-webkit-mask-image:none;mask-image:none}
+  html:not(.motion) .mq-track{flex-wrap:wrap;white-space:normal;row-gap:8px}
+  html:not(.motion) .mq-track[aria-hidden]{display:none}
+  @media(max-width:560px){.sectors{flex-direction:column;align-items:flex-start;gap:12px}.marquee{width:100%}}
+  .anatomy .devices a{color:#fff}
+  @media(max-width:560px){.anatomy .devices{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.anatomy .devices p{font-size:var(--fs-xs)}.devices h4{font-size:17px}}
+  /* Founder: a horizontal card, so the section stays compact */
+  .founder{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr)}
+  .founder img{height:100%;aspect-ratio:auto;min-height:240px}
+  .founder .txt{align-self:center}
+  @media(max-width:560px){.founder{grid-template-columns:minmax(0,118px) minmax(0,1fr)}.founder img{min-height:0}}
+  .drift-band{display:grid;gap:.08em;overflow:clip;padding-block:clamp(40px,6vw,96px);font:700 clamp(56px,11vw,180px)/.95 var(--display);letter-spacing:-.04em;text-transform:uppercase;white-space:nowrap;color:var(--indigo)}
+  .drift-band span{display:block;transform:translate3d(var(--x,0px),0,0);will-change:transform}
+  .drift-band span:first-child{padding-left:8vw}
+  .drift-band span:last-child{color:transparent;-webkit-text-stroke:1.5px var(--indigo);padding-left:22vw}
+  .facts{margin:32px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:24px}
+  .facts dt{font:600 clamp(30px,3vw,40px)/1 var(--display);color:var(--indigo);letter-spacing:-.02em}
+  .facts dd{margin:10px 0 0;font-size:var(--fs-xs);line-height:1.5;color:var(--slate)}
+  .press{margin-top:24px;font-size:var(--fs-sm);color:var(--slate)}
+  @media(max-width:560px){.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>
+  // Background video: plays only when motion is welcome and data saving is off; the poster shows otherwise.
+  const v = document.getElementById("hero-video"), t = document.getElementById("video-toggle");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const save = navigator.connection && navigator.connection.saveData;
+  // Card photos load after the page, on devices with hover; each card shows its own behind the hero.
+  const swaps = [...document.querySelectorAll<HTMLImageElement>(".swaps img")];
+  if (matchMedia("(hover: hover)").matches) addEventListener("load", () => setTimeout(() => swaps.forEach((im) => { im.src = im.dataset.src!; }), 1200), { once: true });
+  document.querySelectorAll(".card").forEach((c, i) => {
+    const on = () => { const im = swaps[i]; if (!im.src) im.src = im.dataset.src!; im.classList.add("is-active"); };
+    const off = () => swaps[i].classList.remove("is-active");
+    c.addEventListener("mouseenter", on); c.addEventListener("mouseleave", off); c.addEventListener("focus", on); c.addEventListener("blur", off);
+  });
+  if (v && !calm && !save) {
+    // Start once the page has loaded and gone idle, so the video never competes with first render.
+    const start = () => { v.preload = "auto"; v.play().then(() => { t.hidden = false; }).catch(() => {}); };
+    const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(start, { timeout: 2000 }) : setTimeout(start, 600));
+    document.readyState === "complete" ? idle() : addEventListener("load", idle, { once: true });
+    t.addEventListener("click", () => {
+      const pause = !v.paused; pause ? v.pause() : v.play();
+      t.setAttribute("aria-pressed", String(pause));
+      t.querySelector(".sr").textContent = pause ? "Play background video" : "Pause background video";
+    });
+  }
+</script>

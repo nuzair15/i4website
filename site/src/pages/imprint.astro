@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import { SITE, OFFICES } from "../lib/site.js";
+const year = new Date().getFullYear();
+---
+<Base title="Imprint" description="Company details, legal notice and disclaimer for the i4 Technologies website.">
+<PageHead title="Imprint" lead="Company details and legal notice for this website." crumbs={[{ label: "Home", href: "/" }, { label: "Imprint", href: "/imprint/" }]} />
+<section class="band">
+  <div class="wrap split wide-left">
+    <div class="prose">
+      <h2 style="margin-top:0">Disclaimer</h2>
+      <p>The content of this website is prepared with care, but i4 Technologies gives no guarantee that it is complete, accurate or up to date. It is provided for general information and is not professional advice.</p>
+      <p>i4 Technologies is not responsible for the content of external websites linked from this site. Those sites are the responsibility of their own operators.</p>
+      <h2>Copyright</h2>
+      <p>Text, images, graphics and other content on this website belong to i4 Technologies or are used with permission. Copying, changing or distributing them requires written permission from i4 Technologies.</p>
+      <p>© {year} i4 Technologies. All rights reserved.</p>
+    </div>
+    <aside class="cells-list">
+      <h2 class="h3">Contact</h2>
+      <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      {OFFICES.map((o) => (
+        <div>
+          <h3 class="h4">{o.company}</h3>
+          <address>{o.street}<br>{o.locality}{o.postalCode && ` ${o.postalCode}`}, {o.country}</address>
+        </div>
+      ))}
+    </aside>
+  </div>
+</section>
+</Base>
+<style>
+  .cells-list{display:grid;gap:20px;align-content:start}
+  .cells-list>div{border-top:2px solid var(--cyan);padding-top:14px}
+  .h3{font-size:21px}.h4{font-size:17px}
+  address{font-style:normal;margin-top:6px}
+</style>

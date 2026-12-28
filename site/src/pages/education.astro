@@ -1,0 +1,109 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import ContactBand from "../components/ContactBand.astro";
+import { SITE } from "../lib/site.js";
+const pillars = ["Human-centric learning", "AI and IoT", "Printed and flexible electronics", "Outcome-based learning", "Skill development", "Entrepreneurship", "Lifelong learning"];
+const learners = [
+  { t: "Working professionals", s: "Skilling, reskilling and upskilling beyond postgraduate level" },
+  { t: "Engineering postgraduates" }, { t: "Engineering undergraduates" }, { t: "Science undergraduates" },
+  { t: "Year 12 school leavers" }, { t: "Class 7 to 8 pupils and school dropouts", s: "School-level vocational courses" },
+];
+const ladder = [
+  { t: "Certification", s: "Short-term certificates and one-day seminars" }, { t: "Diploma", s: "Six-month diploma programmes" },
+  { t: "Degree", s: "Electives and value-added courses inside degree curricula" }, { t: "Postgraduate" }, { t: "PhD" },
+  { t: "Executive programmes", s: "For industry leaders" }, { t: "Industry certifications" },
+];
+const courses = [
+  { t: "Basic skills", d: "6 months. Certificate course.", topics: ["Basics of electronics for printed intelligence", "Basics of printing for printed intelligence", "Product design", "Product development", "Product testing methods", "Equipment handling for production"], who: "Year 12 pass", role: "Production worker" },
+  { t: "Printed intelligence technology", d: "6 months. Certification or diploma.", topics: ["Printed electronics and allied technologies", "Roll-to-roll, roll-to-sheet and sheet-to-sheet", "Optoelectronic screen printing", "Micro-gravure and slot-die coating", "Computer-aided design", "3D printing and laser scribing", "Prototyping and reverse engineering"], who: "Degree level", role: "Supervisor, manager or member of printed intelligence projects" },
+  { t: "Product-specific courses", d: "6 months. Certification or diploma.", topics: ["Electroluminescent (ESFL) light panels", "Printed solar cells", "Printed sensors", "Printed game boards", "Printed signage", "Printed micro lenses"], who: "Degree level and above", role: "Entrepreneur, R&D or product development" },
+];
+const elements = ["Theoretical science", "Design", "Engineering", "Application", "Industry production"];
+const faculty = ["Train the trainer", "Master trainers", "International certification", "Knowledge exchange", "Continuous upskilling"];
+const careers = ["Automation", "Aviation", "Automotive", "Consumer electronics", "Defence", "Electronics equipment", "Infrastructure", "Medical electronics", "Renewable energy", "Signage", "Space", "Transportation"];
+---
+<Base title="Education 5.0" description="Education 5.0 programmes in printed intelligence: certificates, diplomas, degree electives, postgraduate, PhD and executive education, built with industry so that skills lead to jobs.">
+<PageHead title="Education 5.0" lead="Human-centric education that builds the skills a printed intelligence industry needs, from school level to doctorate, so that learning leads to work on real production lines." asideTitle="The skill mismatch" aside="New industries fail when graduates lack the skills they need. i4 designs programmes with industry to close that gap." crumbs={[{ label: "Home", href: "/" }, { label: "Education", href: "/education/" }]} />
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>What Education 5.0 means</h2>
+      <p class="lead muted" style="margin-top:16px">Education 5.0 is the first stage of the i4 pathway: Education 5.0, then skilling, then MSMEs, then Industry 5.0. It joins technical depth with entrepreneurship, so graduates can work in, lead or found printed intelligence companies.</p>
+      <ul class="tags" style="margin-top:24px">{pillars.map((p) => <li>{p}</li>)}</ul>
+    </div>
+    <div>
+      <h3>Who the programmes are for</h3>
+      <ol class="trace" style="margin-top:20px">{learners.map((l) => <li><b>{l.t}</b>{l.s && <span>{l.s}</span>}</li>)}</ol>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap split">
+    <div>
+      <h2>From first certificate to doctorate</h2>
+      <p class="lead" style="margin-top:16px">One ladder of qualifications, each opening the next, with upskilling and reskilling for people already at work.</p>
+    </div>
+    <ol class="trace">{ladder.map((l) => <li><b>{l.t}</b>{l.s && <span>{l.s}</span>}</li>)}</ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="section-intro">
+      <h2>Three levels of skill development</h2>
+      <p class="lead muted">Every course covers five elements: {elements.join(", ").toLowerCase()}.</p>
+    </div>
+    <div class="cols-3 courses">
+      {courses.map((c) => (
+        <article>
+          <h3>{c.t}</h3>
+          <p class="muted small" style="margin-top:6px">{c.d}</p>
+          <ul>{c.topics.map((t) => <li>{t}</li>)}</ul>
+          <dl><div><dt>Entry level</dt><dd>{c.who}</dd></div><div><dt>Leads to</dt><dd>{c.role}</dd></div></dl>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="band mist">
+  <div class="wrap cols-3 delivery">
+    <div>
+      <h3>How teaching works</h3>
+      <ul><li>Physical and hybrid modes</li><li>Theory and laboratory sessions</li><li>Batches of 20 trainees</li><li>Online special lectures by overseas experts</li><li>Personal development and career guidance</li><li>Internships and placement</li></ul>
+    </div>
+    <div>
+      <h3>Faculty development</h3>
+      <ul>{faculty.map((f) => <li>{f}</li>)}</ul>
+      <p class="small muted" style="margin-top:12px">With an advisory team from the European Union and collaboration with the GCC.</p>
+    </div>
+    <div>
+      <h3>Accreditation</h3>
+      <p style="margin-top:12px">Modules follow outcome-based education (OBE) and choice-based credit system (CBCS) frameworks, with hands-on learning. Indian universities can adopt them within national accreditation norms and international certification standards.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>Where graduates go</h2>
+      <p class="lead muted" style="margin-top:16px">Graduates start their own companies, join i4 Technologies and allied companies, continue to higher studies, or move into industries that are adopting printed electronics.</p>
+    </div>
+    <ul class="tags">{careers.map((c) => <li>{c}</li>)}</ul>
+  </div>
+</section>
+
+<ContactBand title="Bring Education 5.0 to your institution" text={`Universities, colleges and state governments can host i4 programmes. Write to ${SITE.academicsEmail} or use the contact form.`} />
+</Base>
+<style>
+  .courses article{border-top:2px solid var(--indigo);padding-top:18px}
+  .courses ul,.delivery ul{padding-left:18px;margin:14px 0 0;font-size:15px}
+  .courses li+li,.delivery li+li{margin-top:6px}
+  .courses dl{margin:18px 0 0;display:grid;gap:10px;font-size:15px}
+  .courses dt{color:var(--slate);font-weight:600;font-size:14px}
+  .courses dd{margin:2px 0 0}
+</style>

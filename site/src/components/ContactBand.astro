@@ -1,0 +1,20 @@
+---
+import { STAKEHOLDERS } from "../lib/site.js";
+interface Props { title?: string; text?: string; topic?: string }
+const { title = "Build printed intelligence with us", text = "Enquiries, partnerships and programme requests go to the right team in Finland, India or the UAE.", topic } = Astro.props;
+---
+<section class="band dark contact-band">
+  <div class="wrap">
+    <h2>{title}</h2>
+    <p>{text}</p>
+    <ul class="tags who">{STAKEHOLDERS.map((s) => <li>{s}</li>)}</ul>
+    <div class="cta"><a class="btn btn-primary" href={topic ? `/connect/?topic=${encodeURIComponent(topic)}` : "/connect/"}>Start a conversation</a><a class="btn btn-line" href="/interact/#partners">Ways to partner</a></div>
+  </div>
+</section>
+<style>
+  .contact-band{text-align:center}
+  .contact-band h2{max-width:20ch;margin-inline:auto}
+  .contact-band p{margin:18px auto 0;color:#C3C8E4;max-width:56ch}
+  .who{justify-content:center;margin-top:28px}
+  .contact-band .cta{justify-content:center}
+</style>

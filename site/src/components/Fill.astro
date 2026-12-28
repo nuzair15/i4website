@@ -1,0 +1,13 @@
+---
+// A giant statement whose letters fill in as it scrolls through the screen (motion.ts sets --p).
+// Screen readers get the plain sentence; the letter boxes are hidden from them.
+// The brand name i4 keeps its lower-case i even though the statement is set in capitals.
+interface Props { text: string; as?: "h2" | "p" }
+const { text, as: Tag = "h2" } = Astro.props;
+let i = 0;
+const words = text.trim().split(/\s+/).map((w) => [...w].map((c) => ({ c, i: i++ })));
+---
+<Tag class="fill" data-fill style={`--n:${i}`}>
+  <span class="sr">{text}</span>
+  <span aria-hidden="true">{words.map((w, k) => <><span style={`white-space:nowrap${/^i4\b/.test(w.map((x) => x.c).join("")) ? ";text-transform:none" : ""}`}>{w.map((ch) => <span class="gc" style={`--i:${ch.i}`}>{ch.c}</span>)}</span>{k < words.length - 1 ? " " : ""}</>)}</span>
+</Tag>

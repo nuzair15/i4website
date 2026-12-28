@@ -1,0 +1,48 @@
+---
+import { ECOSYSTEM } from "../lib/site.js";
+// compact: the three phases only (home page); the full 14 stages live on Integrate.
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const SUMMARY = {
+  "Knowledge intelligence": "Technology intelligence, Education 5.0, faculty development and student skilling",
+  "Business integration": "Research, prototypes, pilot manufacturing, testing, IP and technology transfer",
+  "Global leadership": "Industrial manufacturing, Industry 5.0 and global markets",
+};
+let n = 0;
+const phases = ECOSYSTEM.map((p) => {
+  const from = n + 1; n += p.stages.length;
+  return { ...p, range: `Stages ${from} to ${n}` };
+});
+---
+{compact ? (
+  <div class="eco compact">
+    <ol class="htrace">{phases.map((p) => <li>{p.phase}<span>{SUMMARY[p.phase]}</span></li>)}</ol>
+    <p class="more"><a href="/integrate/#ecosystem">See all {n} stages</a></p>
+  </div>
+) : (
+  <div class="eco">
+    {phases.map((p) => (
+      <div class="phase">
+        <h3>{p.phase} <small>{p.range}</small></h3>
+        <ol class="htrace">{p.stages.map((s) => <li>{s.t}{s.s && <span>{s.s}</span>}</li>)}</ol>
+      </div>
+    ))}
+    <p class="tagline">Knowledge intelligence <i>→</i> Business integration <i>→</i> Global leadership</p>
+  </div>
+)}
+<style>
+  .eco{display:grid;gap:clamp(36px,4vw,56px);margin-top:clamp(36px,5vw,56px)}
+  .phase h3{color:#fff;font-size:20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+  .phase h3 small{font:400 var(--fs-xs) var(--body);color:#9EA6CC}
+  .eco .htrace::before{background:var(--flare)}
+  .eco .htrace li::before{border-color:var(--flare)}
+  .eco .htrace li:hover::before{background:var(--flare);box-shadow:0 0 0 5px rgba(255,138,0,.22)}
+  .phase:last-of-type li:last-child::before,.compact li:last-child::before{background:var(--flare)}
+  .eco.compact{gap:28px}
+  .compact .htrace{margin-top:0}
+  .compact .htrace li{font-weight:600;font-size:clamp(19px,1.6vw,22px);padding-right:clamp(16px,3vw,48px)}
+  .compact .htrace li span{font-size:var(--fs-sm);margin-top:8px;color:#C3C8E4;max-width:32ch}
+  .tagline{font:600 clamp(19px,2vw,24px)/1.3 var(--display);color:#fff}
+  .tagline i{font-style:normal;color:var(--flare)}
+  .more{margin-top:8px;font-weight:600}
+</style>

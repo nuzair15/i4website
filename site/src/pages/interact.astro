@@ -1,0 +1,94 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import ContactBand from "../components/ContactBand.astro";
+import Pic from "../components/Pic.astro";
+const who = [
+  { t: "Government", s: "National and state programmes, Centres of Excellence, skill councils and public–private partnerships." },
+  { t: "Universities", s: "Education 5.0 curricula, faculty development, degree electives and research collaboration." },
+  { t: "Research institutes", s: "Joint research, proof of concept, prototypes and IP." },
+  { t: "Industry", s: "Pilot lines, technology transfer, manufacturing rights and a trained workforce." },
+  { t: "Investors", s: "Industrial parks, manufacturing, training infrastructure and startups." },
+  { t: "Startups", s: "Incubation, acceleration and access to labs and pilot production." },
+];
+const history = [
+  { t: "2005: technology transfer", s: "i4 Technologies starts as a facilitator of technology transfer." },
+  { t: "First flexible display pilot unit in the region", s: "i4 sets up a pilot production unit in Dubai for passive matrix inorganic displays, the first flexible electronics display unit in South Asia and the GCC." },
+  { t: "A European base in Finland", s: "Development moves to Tampere, close to Europe's printed intelligence research and equipment makers, with joint lab-to-fab work." },
+  { t: "Events and partnerships", s: "i4 presents printed intelligence at events in the Middle East (2019) and the European Union (2022), and builds partnerships with universities, governments and industry." },
+  { t: "Education 5.0 to Industry 5.0", s: "Skilling programmes, the National Printed Intelligence Mission and plans for commercial manufacturing in printed and hybrid electronics, renewable energy and digital electronics." },
+];
+const regions = ["India", "Finland", "European Union", "United Arab Emirates", "MENA", "Asia-Pacific"];
+const why = [
+  { t: "International partnerships", s: "A European base in Tampere, Finland, connected to India and the Gulf" },
+  { t: "An education platform", s: "Programmes from school level to doctorate and executive education" },
+  { t: "A technology platform", s: "Printed, flexible and hybrid electronics with process routes to production" },
+  { t: "Commercialisation experience", s: "Technology transfer, manufacturing rights, royalties and industrial parks" },
+  { t: "National mission alignment", s: "Designed around Education 5.0, Industry 5.0 and the National Printed Intelligence Mission" },
+];
+const steps = [
+  { t: "First conversation", s: "We learn what you want to achieve" }, { t: "MoU or expression of interest" },
+  { t: "Programme design", s: "Curriculum, labs, pilot line or partnership model" }, { t: "Infrastructure set-up" },
+  { t: "Launch and enrolment" }, { t: "Training, production and growth" },
+];
+---
+<Base title="Interact: our story and partnerships" description="Who i4 Technologies is and how to work with us: a printed intelligence company since 2005 with a base in Finland, teams in India and the UAE, and partnerships with government, universities, research, industry, investors and startups.">
+<PageHead title="Interact" lead="The future is now. i4 Technologies prints futuristic intelligence with a multinational team of engineers, scientists and technology visionaries, and works with partners across Europe, India and the Gulf." crumbs={[{ label: "Home", href: "/" }, { label: "Interact", href: "/interact/" }]}>
+  <div class="cta"><a class="btn btn-primary" href="/connect/?topic=Partnership">Propose a partnership</a></div>
+</PageHead>
+
+<section class="band" id="who">
+  <div class="wrap split center">
+    <div>
+      <h2>Who we are</h2>
+      <p class="lead muted" style="margin-top:18px">i4 Technologies has a strong footprint in Finland and is building a global presence for the industrialisation of printed intelligence, with India and the Gulf at the centre of its business.</p>
+      <p style="margin-top:18px">Its operating base in Finland lets i4 work closely with international technology companies, research leaders and the makers of materials and equipment, while it focuses its development on the regions it serves.</p>
+    </div>
+    <figure class="photo"><Pic src="/img/events/i4-Project-Meeting-with-coleagues-Dr.Raimo-and-Mr.Jaakko-1-2.webp" alt="An i4 project meeting with colleagues at the Tampere office" /></figure>
+  </div>
+</section>
+
+<section class="band dark" id="history">
+  <div class="wrap split">
+    <div>
+      <h2>Our history</h2>
+      <p class="lead" style="margin-top:18px">From a technology-transfer facilitator to a pioneer in developing and manufacturing new technology.</p>
+    </div>
+    <ol class="trace">{history.map((h) => <li><b>{h.t}</b><span>{h.s}</span></li>)}</ol>
+  </div>
+</section>
+
+<section class="band" id="partners">
+  <div class="wrap">
+    <div class="section-intro"><h2>Who we work with</h2><p class="lead muted">Printed intelligence needs governments, universities, researchers, industry and investors working together. i4 is the integrator that brings them into one ecosystem.</p></div>
+    <ul class="cols-3 cells">{who.map((w) => <li><h3>{w.t}</h3><p>{w.s}</p></li>)}</ul>
+  </div>
+</section>
+
+<section class="band mist" id="start">
+  <div class="wrap split">
+    <div>
+      <h2>How a partnership starts</h2>
+      <p class="lead muted" style="margin-top:16px">Most partnerships follow the same path, from a first conversation to programmes running at scale.</p>
+      <div class="cta"><a class="btn btn-primary" href="/connect/?topic=Partnership">Start the conversation</a></div>
+    </div>
+    <ol class="trace">{steps.map((s) => <li><b>{s.t}</b>{s.s && <span>{s.s}</span>}</li>)}</ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>Why partner with i4</h2>
+      <div class="rows" style="margin-top:24px">{why.map((w) => <div><b>{w.t}</b><p>{w.s}</p></div>)}</div>
+    </div>
+    <div>
+      <h2>Global collaboration</h2>
+      <p class="lead muted" style="margin-top:16px">i4 connects partners across six regions, and works with universities, research institutes, industry and governments in each.</p>
+      <ul class="tags" style="margin-top:20px">{regions.map((r) => <li>{r}</li>)}</ul>
+      <figure class="photo" style="margin-top:32px"><Pic src="/img/events/EU-Global-Event-2022.webp" alt="Participants at the European Union global event of printed intelligence and flexible electronics, October 2022" /></figure>
+    </div>
+  </div>
+</section>
+<ContactBand topic="Partnership" />
+</Base>
