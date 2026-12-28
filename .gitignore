@@ -1,6 +1,10 @@
 node_modules/
 .astro/
 dist/
+preview/
+prototype/
+3D renders/
+Technology page images/
 
 # Source assets or archives kept outside the repository
 site.zip
